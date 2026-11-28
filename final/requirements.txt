@@ -1,0 +1,8 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.4
+torch>=2.1
+gensim>=4.3
+datasets>=2.18
+pyarrow>=14.0
