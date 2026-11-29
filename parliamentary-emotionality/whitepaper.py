@@ -122,7 +122,7 @@ def build(results_path, output_path):
         para(TITLE, "cover"),
         para(SUBTITLE, "subtitle"),
         para(
-            "<b>Different measures give different rankings.</b> Italy leads on average activation. "
+            "<b>Emotion scores overlap across sources, and rankings vary by measure.</b> Italy leads on average activation. "
             "Congress and the Commons score higher at the high end, as does the Assemblée compared with the Sénat."
         ),
         figure(

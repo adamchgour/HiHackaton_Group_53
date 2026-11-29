@@ -13,7 +13,7 @@ On screen: Style, select “Question marks,” then Topics and the UK callout.
 The UK Commons had the most question marks in the five-source comparison, at about seven per thousand tokens. To check what debate format adds, we matched extracts to official Hansard records. Prime Minister’s Questions contained more negative, highly activating words than departmental questions after accounting for sitting date, excerpt length, and dictionary coverage. We also trained a text classifier on those official labels. It reached eighty-five percent balanced accuracy on sitting dates it hadn’t seen, compared with seventy-one percent for a baseline using length and coverage.
 
 FRANCE · 1:32–2:14
-On screen: Style, select “Quotation marks and apostrophes,” then Compare.
+On screen: Style, select “Quotation marks and apostrophes,” then Compare. Open the valence, arousal, and dominance distributions to show the overlap.
 
 France gives us a comparison between two chambers in the same language. The Assemblée nationale and the Sénat both stand out for quotation and apostrophe tokens. The feature counts both, so it measures punctuation more broadly than direct quotations. The two chambers had similar average positivity and dominance. The Assemblée did score higher in the most activating vocabulary within each excerpt. That distinction matters because an average can look close even when the strongest words used in debate differ.
 

@@ -79,6 +79,10 @@ h1 { font-size: clamp(3.45rem, 6.7vw, 6rem); max-width: 12ch; }
 details { padding: .68rem 0; border-block: 1px solid var(--line); }
 summary { color: var(--teal); font-weight: 700; cursor: pointer; }
 details p { max-width: 56rem; margin-top: .58rem; color: var(--muted); }
+.exploratory { margin-top: 1rem; }
+.exploratory figure { margin-top: .8rem; }
+.exploratory figure img { display: block; width: 100%; height: auto; }
+.exploratory figcaption { color: var(--muted); font-size: .9rem; margin-top: .45rem; }
 .downloads { display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; margin-top: 1.15rem; align-items: center; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-block: 1.15rem; color: var(--muted); }
 @media (max-width: 760px) {
