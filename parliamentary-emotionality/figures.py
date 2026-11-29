@@ -156,7 +156,7 @@ def french_tail(data):
 def question_context(data):
     drawing = canvas()
     estimates = data["estimates"]["all"]
-    rows = (*SOURCES, ("italia", "Italy (Camera)")) if "italia" in estimates else SOURCES
+    rows = (*SOURCES, ("italia", "Italy")) if "italia" in estimates else SOURCES
     bounds = [estimates[source]["question"][key] * 100 for source, _ in rows for key in ("value", "high")]
     x = axis(drawing, bounds, "Excerpts containing a question mark", percent=True)
     label(drawing, LEFT, 269.5, "Pooled estimate", size=12, fill=MUTED)
@@ -273,7 +273,7 @@ def five_source_arousal(data):
         ("senat", "Sénat", False),
         ("uk_commons", "UK Commons", False),
         ("us_congress", "US Congress", False),
-        ("italia", "Italy (Camera)", True),
+        ("italia", "Italy", True),
     ), (
         ("arousal", "Mean arousal", 1, "NRC score", "{:.3f}"),
         ("tail", "Upper-tail arousal", 1, "NRC score", "{:.3f}"),

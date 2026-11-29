@@ -2,7 +2,7 @@
 
 const data = window.parliamentResults;
 const sources = [
-  ["italia", "Italy (Camera)"],
+  ["italia", "Italy"],
   ["assemblee", "Assemblée nationale"],
   ["senat", "Sénat"],
   ["uk_commons", "UK Commons"],

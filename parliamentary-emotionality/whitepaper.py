@@ -25,12 +25,12 @@ LINE = colors.HexColor("#d4dbd1")
 LIGHT = colors.HexColor("#eef1ea")
 WIDTH = A4[0] - 100
 SOURCES = {
-    "italia": "Italy (Camera)",
+    "italia": "Italy",
     "assemblee": "Assemblée nationale", "senat": "Sénat",
     "uk_commons": "UK House of Commons", "us_congress": "US Congress",
 }
 TITLE = "How emotional is parliament?"
-SUBTITLE = "A comparison of five transcript sources, including Italy"
+SUBTITLE = "Five transcript sources, including Italy’s Chamber of Deputies"
 STYLES = {
     "label": ParagraphStyle("Label", fontName="Helvetica-Bold", fontSize=9.5, leading=12,
                               textColor=GREEN, spaceAfter=7),
