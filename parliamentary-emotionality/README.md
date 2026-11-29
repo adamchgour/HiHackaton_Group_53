@@ -12,6 +12,7 @@ The analysis covers transcripts from Italy’s Camera dei deputati, the French A
 - [Offline presentation bundle](output/parliamentary-emotionality-web.zip). Unzip it and open `index.html`. It includes all charts, the PDF, and aggregate CSVs.
 - [White paper](output/pdf/parliamentary-emotionality.pdf). One page with the main comparison, findings, and methods.
 - [Aggregate analysis results](output/results/results.json), [contrast CSV](output/results/contrasts.csv), and [Italian topic estimates](output/results/italian_topics.csv).
+- [Four country scripts for the three-minute video](output/video/speeches.txt).
 
 ## Reproduce from the supplied data
 
@@ -42,6 +43,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 - Common support uses 2008–2018, at least ten words and five NRC hits, and year × native-length × lexicon-coverage cells. The discovery cohort defines the reference weights. The hash partitions calendar dates globally. This is a retrospective robustness check after the exploratory pilot.
 - `output/results/estimates.csv` contains standardized source means. In `contrasts.csv`, France means Assemblée minus Sénat, English means Congress minus Commons, and Italy means Camera minus US Congress. `strata.csv` gives the common weights. Fractions and 0–1 scores are stored unscaled.
 - The emotion profile adds mean NRC dominance and the change in nonneutral word density between the opening and closing thirds of an excerpt. The threshold is greater than 0.10 from neutral valence. The results also include both densities and the average length of contiguous runs of such words.
+- The website’s Style section compares supplied sentence, punctuation, pronoun, confrontation, and negation measures on the same reference weights. Quotation marks include apostrophes, and the pronoun and framing measures use English renderings.
 - Italy is included in the main weights and sample. The Italy topic check compares immigration and asylum with public finance using the Italian columns of the supplied topic dictionary. Three sample matches to Camera records verify the provenance of those excerpts. The file has no source or ID field. The supplied applause cue stays zero throughout Italy despite the presence of `applausi`, so the source result omits the Italian applause cue and bilingual address cue.
 - `score_v2` is the NRC v2.1 reconstruction of the positive, high-arousal word share. `score_mask` removes only the title token in explicit address forms. `score_no_titles` removes “speaker” and “president” in every context as a broader sensitivity check.
 - The Hansard results compare PMQs with departmental oral questions in 36 matched Wednesday sittings in 2018. The two specifications use different weighting. Estimates are descriptive of the matched contributions.

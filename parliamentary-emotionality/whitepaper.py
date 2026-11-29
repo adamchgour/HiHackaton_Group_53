@@ -33,7 +33,7 @@ STYLES = {
                                 textColor=MUTED, spaceAfter=14),
     "head": ParagraphStyle("Head", fontName="Times-Roman", fontSize=18, leading=21.5,
                              textColor=INK, spaceBefore=9, spaceAfter=4),
-    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10.4, leading=14.2,
+    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10.4, leading=13.8,
                              textColor=INK, spaceAfter=6, allowWidows=0, allowOrphans=0),
     "caption": ParagraphStyle("Caption", fontName="Helvetica", fontSize=8.6, leading=11.6,
                                 textColor=MUTED, spaceBefore=5, spaceAfter=7),
@@ -114,47 +114,50 @@ def build(results_path, output_path):
     finance = topics["finance"]["negative"]["value"] * 100
     italy_shift = profiles["italia"]["emotional_shift"]["value"] * -100
     us_shift = profiles["us_congress"]["emotional_shift"]["value"] * 100
+    us_words = profiles["us_congress"]["sentence_words"]["value"]
+    uk_questions = profiles["uk_commons"]["question_density"]["value"]
+    italian_commas = profiles["italia"]["comma_density"]["value"]
     story = [
         para("HI!CKATHON 2026  /  TEAM 53", "label"),
         para(TITLE, "cover"),
         para(SUBTITLE, "subtitle"),
         para(
-            "<b>Different measures give different rankings.</b> Italy’s Chamber of Deputies leads on "
-            "average activation. Congress and the UK Commons score higher at the high end. The "
-            "Assemblée nationale scores higher than the Sénat on both measures."
+            "<b>Different measures give different rankings.</b> Italy leads on average activation. "
+            "Congress and the Commons score higher at the high end, as does the Assemblée compared with the Sénat."
         ),
         figure(
             figures.five_source_arousal(data),
             "<b>Reading the chart.</b> Activation is a dictionary rating on a 0-1 scale. The right "
             "panel averages the 90th-percentile word score within each excerpt. Whiskers show 95% intervals.",
-            relative_width=.91,
+            relative_width=.86,
         ),
         para(
-            "From opening to closing thirds, the share of clearly positive or negative words "
-            f"fell by <b>{italy_shift:.2f} percentage points in Italy</b> and rose by "
-            f"<b>{us_shift:.2f} points in Congress</b>. Congress also led on dominance, a measure of control."
+            "From opening to closing thirds, emotional word share "
+            f"fell <b>{italy_shift:.2f} points in Italy</b> and rose <b>{us_shift:.2f} points in Congress</b>. "
+            "Congress also led on dominance."
+        ),
+        para("Transcript style varies across sources", "head"),
+        para(
+            f"Congress had the shortest segments (<b>{us_words:.1f} words</b>) and most individual pronouns. "
+            f"The Commons led on question marks (<b>{uk_questions:.2f} per 100 tokens</b>), the French chambers on "
+            f"quotation and apostrophe tokens, and Italy on commas (<b>{italian_commas:.2f} per 100 tokens</b>)."
         ),
         para("Formal titles can flip the result", "head"),
         para(
-            "We scored the same US and UK excerpts twice. Removing titles in forms of address such as "
-            "“Mr. Speaker” shifted the US-minus-UK gap in positive, highly activating words from "
-            f"<b>{pp(title_test['score_v2']['value'])} to {pp(title_test['score_mask']['value'])} percentage points</b> "
-            "on validation dates."
+            "Removing titles from formal addresses changed the US-minus-UK gap in positive, "
+            f"highly activating words from <b>{pp(title_test['score_v2']['value'])} to "
+            f"{pp(title_test['score_mask']['value'])} points</b> on validation dates."
         ),
         para("Topic changes the wording", "head"),
         para(
-            f"In Italy, negative, highly activating words made up <b>{marks:.2f}%</b> of dictionary matches in "
-            f"immigration and asylum excerpts, compared with <b>{finance:.2f}%</b> in public finance. "
-            "We assigned topics using the supplied Italian dictionary."
+            f"In Italy, immigration and asylum excerpts had <b>{marks:.2f}%</b> negative, highly activating "
+            f"dictionary matches versus <b>{finance:.2f}%</b> in public finance."
         ),
         para("How we compared the sources", "head"),
         para(
-            f"We compared {total:,} excerpts from the five sources in 2008–2018. We aligned year, "
-            "length, and dictionary coverage, checked findings "
-            "on separate dates, and estimated uncertainty by reweighting calendar months."
-        ),
-        para(
-            "The dictionary scores describe wording in English renderings, including translated excerpts."
+            f"We aligned {total:,} excerpts by year, length, and dictionary coverage in 2008–2018, "
+            "validated on separate dates, and reweighted calendar months for uncertainty. Lexical scores "
+            "use English renderings. Punctuation can reflect transcription conventions."
         ),
         para(
             "A TF-IDF logistic regression distinguished Prime Minister’s Questions from departmental "
@@ -172,7 +175,7 @@ def build(results_path, output_path):
     ]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(str(output_path), pagesize=A4, leftMargin=44, rightMargin=44,
-                            topMargin=49, bottomMargin=54, title=TITLE,
+                            topMargin=42, bottomMargin=54, title=TITLE,
                             author="Hi!ckathon 2026 / Team 53", subject=SUBTITLE)
     doc.build(story, onFirstPage=page, onLaterPages=page)
 

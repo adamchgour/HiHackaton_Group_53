@@ -54,6 +54,8 @@ h1 { font-size: clamp(3.45rem, 6.7vw, 6rem); max-width: 12ch; }
 .chart-card { padding: clamp(1rem, 2.0vw, 1.45rem); min-width: 0; }
 .chart-card figcaption { font-size: 1.16rem; font-weight: 760; line-height: 1.28; }
 .chart-description { color: var(--muted); font-size: .92rem; margin: .27rem 0 .85rem; line-height: 1.4; }
+#style-measure { display: block; max-width: 100%; margin-top: .55rem; color: var(--ink); background: var(--white); font: inherit; border: 1px solid var(--line); border-radius: .32rem; padding: .35rem .5rem; }
+#style-findings p + p { margin-top: .65rem; }
 .chart-list { padding: 0; margin: 0; list-style: none; }
 .chart-row { display: grid; grid-template-columns: minmax(7.05rem,1fr) 1.5fr 3.2rem; align-items: center; gap: .65rem; min-height: 2rem; border-top: 1px solid #e9ede8; font-size: .9rem; }
 .chart-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 720; }
@@ -82,7 +84,7 @@ details p { max-width: 56rem; margin-top: .58rem; color: var(--muted); }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2rem); }
   .masthead { display: grid; grid-template-columns: 1fr auto; gap: .48rem .6rem; padding-block: .65rem .48rem; }
-  .masthead nav { grid-column: 1/-1; justify-content: space-between; }
+  .masthead nav { grid-column: 1/-1; justify-content: space-between; flex-wrap: wrap; }
   .paper-link { grid-column: 2; grid-row: 1; }
   .hero { gap: 1.25rem; }
   .comparison-grid, .story { grid-template-columns: 1fr; }

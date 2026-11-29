@@ -12,6 +12,20 @@ const count = (number) => number.toLocaleString("en-US");
 const sum = (values) => Object.values(values).reduce((total, value) => total + value, 0);
 const get = (key) => key.split(".").reduce((item, part) => item?.[part], data);
 const signed = (value, digits) => (value < 0 ? "−" : "+") + Math.abs(value).toFixed(digits);
+const styleMeasures = {
+  sentence_words: ["Words per estimated segment", 1, 1],
+  sentence_spread: ["Within-excerpt standard deviation, in words", 1, 1],
+  period_density: ["Full stops per 100 tokens", 1, 2],
+  comma_density: ["Commas per 100 tokens", 1, 2],
+  quotation_density: ["Quotation marks or apostrophes per 100 tokens", 1, 2],
+  question_density: ["Question marks per 100 tokens", 1, 2],
+  exclamation_density: ["Exclamation marks per 100 tokens", 1, 2],
+  first_singular: ["Individual pronouns per 100 English words", 100, 2],
+  first_plural: ["Collective pronouns per 100 English words", 100, 2],
+  confrontation: ["Confrontational terms per 1,000 English words", 1_000, 2],
+  negative_after_negation: ["Negative words in the four-token window after negation, per 100 matched words", 100, 2],
+  arousal_spread: ["Within-excerpt standard deviation of word arousal", 1, 3],
+};
 
 function element(tag, className, text) {
   const item = document.createElement(tag);
@@ -118,6 +132,24 @@ function render() {
   ], {
     scale: 100, min: 0, max: 5, format: (v) => v.toFixed(2) + "%", axisLabels: ["0%", "5%"], bars: true
   });
+  const selector = document.getElementById("style-measure");
+  function showStyle() {
+    const metric = selector.value;
+    const [unit, scale, digits] = styleMeasures[metric];
+    const format = (value) => value.toFixed(digits);
+    const rows = sources.map(([key, label]) => ({label, estimate: data.estimates.all[key][metric]}));
+    const lower = Math.min(...rows.map((row) => row.estimate.low * scale));
+    const upper = Math.max(...rows.map((row) => row.estimate.high * scale));
+    const step = 10 ** -digits;
+    const min = Math.floor(lower / step) * step;
+    const max = Math.max(min + step, Math.ceil(upper / step) * step);
+    const chart = document.getElementById("style-chart");
+    document.getElementById("style-unit").textContent = unit + " · 95% intervals";
+    chart.replaceChildren();
+    plot(chart, rows, {scale, min, max, format, axisLabels: [format(min), format(max)]});
+  }
+  selector.addEventListener("change", showStyle);
+  showStyle();
 }
 
 if (data) render();

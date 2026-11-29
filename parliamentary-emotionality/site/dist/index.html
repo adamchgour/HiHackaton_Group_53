@@ -19,6 +19,7 @@
       <nav aria-label="Study sections">
         <a href="#comparison">Compare</a>
         <a href="#emotion">Emotion</a>
+        <a href="#style">Style</a>
         <a href="#language">Word choice</a>
         <a href="#context">Topics</a>
       </nav>
@@ -83,6 +84,41 @@
       </div>
       <p class="note">From opening to closing, the share of emotional words fell by <strong><span data-value="estimates.all.italia.emotional_shift.value" data-digits="2" data-scale="-100"></span> percentage points in Italy</strong> and rose by <strong><span data-value="estimates.all.us_congress.emotional_shift.value" data-digits="2" data-scale="100"></span> points in Congress</strong>. Both patterns also appeared on validation dates.</p>
       <p class="note">Lines show 95% uncertainty intervals. The position measure follows words within one transcript excerpt.</p>
+    </section>
+
+    <section class="shell section" id="style" aria-labelledby="style-heading">
+      <header class="section-heading">
+        <h2 id="style-heading">The transcripts differ in style</h2>
+        <p>Sentence length, punctuation, and pronouns add context to the emotion scores. Select a companion measure to compare all five sources.</p>
+      </header>
+      <div class="story">
+        <div id="style-findings">
+          <p><strong>US Congress</strong> had the shortest segments at <span data-value="estimates.all.us_congress.sentence_words.value" data-digits="1"></span> words, and the most individual pronouns in the English text.</p>
+          <p><strong>UK Commons</strong> had the most question marks at <span data-value="estimates.all.uk_commons.question_density.value" data-digits="2"></span> per 100 tokens.</p>
+          <p><strong>France</strong> led on quotation and apostrophe tokens. The two French chambers also had the highest exclamation rates.</p>
+          <p><strong>Italy</strong> had the most commas at <span data-value="estimates.all.italia.comma_density.value" data-digits="2"></span> per 100 tokens.</p>
+        </div>
+        <figure class="card chart-card">
+          <figcaption><label for="style-measure">Companion measure</label></figcaption>
+          <select id="style-measure">
+            <option value="sentence_words">Words per sentence-like segment</option>
+            <option value="sentence_spread">Variation in sentence length</option>
+            <option value="period_density">Full stops</option>
+            <option value="comma_density">Commas</option>
+            <option value="quotation_density">Quotation marks and apostrophes</option>
+            <option value="question_density">Question marks</option>
+            <option value="exclamation_density">Exclamation marks</option>
+            <option value="first_singular">Individual pronouns</option>
+            <option value="first_plural">Collective pronouns</option>
+            <option value="confrontation">Confrontational vocabulary</option>
+            <option value="negative_after_negation">Negative words after negation</option>
+            <option value="arousal_spread">Word arousal spread</option>
+          </select>
+          <p class="chart-description" id="style-unit" aria-live="polite"></p>
+          <div id="style-chart"></div>
+        </figure>
+      </div>
+      <p class="note">The estimates use the same year, length, and coverage weights as the main comparison. Punctuation reflects recorded text and can vary with transcription. Pronoun and lexical framing measures use English renderings, including translations. A negative word near a negation is a vocabulary cue with several possible uses.</p>
     </section>
 
     <section class="shell section" id="language" aria-labelledby="language-heading">

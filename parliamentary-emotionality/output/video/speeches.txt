@@ -1,0 +1,23 @@
+HI!CKATHON 2026 · TEAM 53
+HOW EMOTIONAL IS PARLIAMENT?
+Four speakers · approximately three minutes together
+
+UNITED STATES · 0:00–0:48
+On screen: Overview, then Style and Word choice.
+
+We compared more than half a million excerpts from four countries, giving each source the same mix of years, excerpt lengths, and dictionary coverage. In the US Congress, sentence-like segments averaged ten words, the shortest in our sample. Individual pronouns were also most frequent in the English text. Our biggest measurement surprise came from titles like “Mr. Speaker.” The dictionary counts “speaker” as positive and activating. Removing titles in formal addresses took Congress from a two-point lead over the Commons to a half-point deficit. Routine procedures can move the score.
+
+UNITED KINGDOM · 0:48–1:32
+On screen: Style, select “Question marks,” then Topics and the UK callout.
+
+The UK Commons had the most question marks in the five-source comparison, at about seven per thousand tokens. To check what debate format adds, we matched extracts to official Hansard records. Prime Minister’s Questions contained more negative, highly activating words than departmental questions after accounting for sitting date, excerpt length, and dictionary coverage. We also trained a text classifier on those official labels. It reached eighty-five percent balanced accuracy on sitting dates it hadn’t seen, compared with seventy-one percent for a baseline using length and coverage.
+
+FRANCE · 1:32–2:14
+On screen: Style, select “Quotation marks and apostrophes,” then Compare.
+
+France gives us a comparison between two chambers in the same language. The Assemblée nationale and the Sénat both stand out for quotation and apostrophe tokens. The feature counts both, so it measures punctuation more broadly than direct quotations. The two chambers had similar average positivity and dominance. The Assemblée did score higher in the most activating vocabulary within each excerpt. That distinction matters because an average can look close even when the strongest words used in debate differ.
+
+ITALY · 2:14–3:00
+On screen: Compare, then Topics. End on the overview.
+
+Italy’s Chamber of Deputies had the most commas per hundred tokens and the highest average activation. The UK and US scored higher for the most activating words within each excerpt. Within Italy, about four percent of the matched words in immigration and asylum excerpts were negative and highly activating, compared with about two percent in public finance. Across the whole study, we see differences in vocabulary, debate topics, and how transcripts are written. Looking at those together gives a clearer picture of emotional language in parliament.
