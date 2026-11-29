@@ -10,7 +10,7 @@ The analysis covers transcripts from Italy’s Camera dei deputati, the French A
 
 - [Web presentation](site/dist/index.html). Open it in a browser and scroll through the comparison, word choice, and Italian debate topics.
 - [Offline presentation bundle](output/parliamentary-emotionality-web.zip). Unzip it and open `index.html`. It includes all charts, the PDF, and aggregate CSVs.
-- [White paper](output/pdf/parliamentary-emotionality.pdf). Three pages covering the main results, three figures, and methods.
+- [White paper](output/pdf/parliamentary-emotionality.pdf). One page with the main comparison, findings, and methods.
 - [Aggregate analysis results](output/results/results.json), [contrast CSV](output/results/contrasts.csv), and [Italian topic estimates](output/results/italian_topics.csv).
 
 ## Reproduce from the supplied data
