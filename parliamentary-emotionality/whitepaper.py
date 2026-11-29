@@ -23,7 +23,7 @@ MUTED = colors.HexColor("#4c5b52")
 LINE = colors.HexColor("#d4dbd1")
 WIDTH = A4[0] - 100
 TITLE = "How emotional is parliament?"
-SUBTITLE = "Five transcript sources, including Italy’s Chamber of Deputies"
+SUBTITLE = "Five parliamentary transcript sources across four countries"
 STYLES = {
     "label": ParagraphStyle("Label", fontName="Helvetica-Bold", fontSize=9.5, leading=12,
                               textColor=GREEN, spaceAfter=7),
@@ -33,8 +33,8 @@ STYLES = {
                                 textColor=MUTED, spaceAfter=14),
     "head": ParagraphStyle("Head", fontName="Times-Roman", fontSize=18, leading=21.5,
                              textColor=INK, spaceBefore=9, spaceAfter=4),
-    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10.4, leading=14.6,
-                             textColor=INK, spaceAfter=7, allowWidows=0, allowOrphans=0),
+    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10.4, leading=14.2,
+                             textColor=INK, spaceAfter=6, allowWidows=0, allowOrphans=0),
     "caption": ParagraphStyle("Caption", fontName="Helvetica", fontSize=8.6, leading=11.6,
                                 textColor=MUTED, spaceBefore=5, spaceAfter=7),
     "ref": ParagraphStyle("Reference", fontName="Helvetica", fontSize=9.4, leading=13.0,
@@ -110,7 +110,6 @@ def build(results_path, output_path):
     title_test = data["contrasts"]["validation"]["en"]
     topics = data["italian_topics"]["phases"]["all"]["estimates"]
     total = sum(data["n"]["all"].values())
-    italy_n = data["n"]["all"]["italia"]
     marks = topics["immigration"]["negative"]["value"] * 100
     finance = topics["finance"]["negative"]["value"] * 100
     italy_shift = profiles["italia"]["emotional_shift"]["value"] * -100
@@ -120,19 +119,20 @@ def build(results_path, output_path):
         para(TITLE, "cover"),
         para(SUBTITLE, "subtitle"),
         para(
-            f"<b>Italy leads on average activation ({profiles['italia']['arousal']['value']:.3f}).</b> "
-            "The US Congress and UK Commons score higher for the most activating words within each "
-            "excerpt. The US also leads on dominance, the degree of control conveyed by words."
+            "<b>Different measures give different rankings.</b> Italy’s Chamber of Deputies leads on "
+            "average activation. Congress and the UK Commons score higher at the high end. The "
+            "Assemblée nationale scores higher than the Sénat on both measures."
         ),
         figure(
             figures.five_source_arousal(data),
             "<b>Reading the chart.</b> Activation is a dictionary rating on a 0-1 scale. The right "
-            "panel averages the 90th-percentile word score within each excerpt. Whiskers show 95% intervals."
+            "panel averages the 90th-percentile word score within each excerpt. Whiskers show 95% intervals.",
+            relative_width=.91,
         ),
         para(
             "From opening to closing thirds, the share of clearly positive or negative words "
             f"fell by <b>{italy_shift:.2f} percentage points in Italy</b> and rose by "
-            f"<b>{us_shift:.2f} points in the US Congress</b>."
+            f"<b>{us_shift:.2f} points in Congress</b>. Congress also led on dominance, a measure of control."
         ),
         para("Formal titles can flip the result", "head"),
         para(
@@ -141,16 +141,16 @@ def build(results_path, output_path):
             f"<b>{pp(title_test['score_v2']['value'])} to {pp(title_test['score_mask']['value'])} percentage points</b> "
             "on validation dates."
         ),
-        para("The debate topic matters in Italy", "head"),
+        para("Topic changes the wording", "head"),
         para(
-            f"Negative, highly activating words made up <b>{marks:.2f}%</b> of dictionary matches in "
+            f"In Italy, negative, highly activating words made up <b>{marks:.2f}%</b> of dictionary matches in "
             f"immigration and asylum excerpts, compared with <b>{finance:.2f}%</b> in public finance. "
             "We assigned topics using the supplied Italian dictionary."
         ),
         para("How we compared the sources", "head"),
         para(
-            f"We compared {total:,} excerpts from 2008 to 2018, including {italy_n:,} from Italy’s "
-            "Chamber of Deputies. We aligned year, length, and dictionary coverage, checked findings "
+            f"We compared {total:,} excerpts from the five sources in 2008–2018. We aligned year, "
+            "length, and dictionary coverage, checked findings "
             "on separate dates, and estimated uncertainty by reweighting calendar months."
         ),
         para(

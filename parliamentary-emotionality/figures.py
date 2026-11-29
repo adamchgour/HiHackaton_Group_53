@@ -274,7 +274,7 @@ def five_source_arousal(data):
         ("senat", "Sénat", False),
         ("uk_commons", "UK Commons", False),
         ("us_congress", "US Congress", False),
-        ("italia", "Italy", True),
+        ("italia", "Italy", False),
     ), (
         ("arousal", "Mean arousal", 1, "NRC score", "{:.3f}"),
         ("tail", "Upper-tail arousal", 1, "NRC score", "{:.3f}"),
@@ -283,9 +283,9 @@ def five_source_arousal(data):
 
 def emotion_profile(data):
     return estimate_facets(data["estimates"]["all"], (
-        ("italia", "Italy", True),
         ("assemblee", "Assemblée nationale", False),
         ("senat", "Sénat", False),
+        ("italia", "Italy", False),
         ("uk_commons", "UK Commons", False),
         ("us_congress", "US Congress", False),
     ), (

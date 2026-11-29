@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Team 53 compares emotional wording across five parliamentary transcript sources, including Italy.">
+  <meta name="description" content="Team 53 compares emotional wording across five parliamentary transcript sources in France, Italy, the UK, and the US.">
   <meta name="theme-color" content="#fbfaf7">
   <title>The language of parliament | Hi!ckathon Team 53</title>
   <link rel="icon" href="favicon.ico">
@@ -30,17 +30,15 @@
       <div class="hero-copy">
         <p class="eyebrow">Hi!ckathon 2026 · Team 53</p>
         <h1 id="hero-heading">How emotional is parliament?</h1>
-        <p class="lead">We compared the words used in five parliamentary transcript sources across Italy, France, the UK, and the US.</p>
+        <p class="lead">We compared emotional wording across five parliamentary transcript sources in France, Italy, the UK, and the US.</p>
         <a href="#comparison" class="primary">See the comparison</a>
       </div>
       <aside class="hero-finding" aria-label="Key finding">
-        <p class="eyebrow">Italy in the comparison</p>
-        <strong class="stat" data-value="estimates.all.italia.arousal.value" data-digits="3"></strong>
-        <p class="finding-text">The highest average activation score</p>
-        <p class="finding-detail">Italy ranks third when we look at the most activating words in each excerpt.</p>
+        <p class="finding-text">The ranking changes with the measure.</p>
+        <p class="finding-detail">Average activation, the most activating words, and the sense of control conveyed by the wording each give a different view.</p>
       </aside>
       <dl class="scope">
-        <div><dt>5 sources</dt><dd>Including Italy’s Chamber of Deputies</dd></div>
+        <div><dt>5 sources</dt><dd>Across four countries</dd></div>
         <div><dt data-count="matched"></dt><dd>Comparable excerpts</dd></div>
         <div><dt>2008–2018</dt><dd>Years shared by all five sources</dd></div>
       </dl>
@@ -48,8 +46,8 @@
 
     <section class="shell section" id="comparison" aria-labelledby="comparison-heading">
       <header class="section-heading">
-        <h2 id="comparison-heading">Italy leads on average. The US leads at the high end.</h2>
-        <p>Activation is how energizing a word is rated. We look at the average across all matched words and at the more activating words within each excerpt.</p>
+        <h2 id="comparison-heading">Average activation and high-end activation tell different stories</h2>
+        <p>Italy’s Chamber of Deputies has the highest average word activation. The US Congress and UK Commons have higher scores for the most activating words within each excerpt. The Assemblée nationale scores higher than the Sénat on both measures.</p>
       </header>
       <div class="comparison-grid">
         <figure class="card chart-card">
@@ -105,7 +103,7 @@
     <section class="shell section" id="context" aria-labelledby="context-heading">
       <div class="story">
         <header class="section-heading">
-          <h2 id="context-heading">What’s being debated matters in Italy.</h2>
+          <h2 id="context-heading">Debate topic and format matter</h2>
           <p>In comparable Italian excerpts, immigration and asylum discussions had about twice the share of negative, high-activation words as public-finance discussions.</p>
           <p>On validation dates, immigration and asylum excerpts also scored <span data-value="italian_topics.phases.validation.contrast.dominance.value" data-digits="3" data-scale="-1"></span> lower on dominance.</p>
           <p class="note">We assigned these two topics using the Italian terms in the supplied topic dictionary.</p>
@@ -117,7 +115,7 @@
         </figure>
       </div>
       <aside class="context-callout">
-        <h3>A separate check in the UK</h3>
+        <h3>Debate format in the UK</h3>
         <p>Official Hansard records let us compare two debate formats within the Commons. On 36 sitting days, Prime Minister’s Questions had <strong data-value="hansard.negative" data-digits="2" data-scale="100"></strong> percentage points more negative, high-activation words than departmental questions after adjustment.</p>
         <p>A text classifier identified the two formats with <strong><span data-value="debate_model.metrics.text.balanced_accuracy" data-digits="1" data-scale="100"></span>% balanced accuracy</strong> on held-out sitting dates. A model using only length and dictionary coverage scored <span data-value="debate_model.metrics.baseline.balanced_accuracy" data-digits="1" data-scale="100"></span>%. <a href="assets/debate_model.json" download>Model results</a></p>
         <p class="note"><a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Contains Parliamentary information licensed under the Open Parliament Licence v3.0.</a></p>

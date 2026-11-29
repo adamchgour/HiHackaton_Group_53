@@ -2,9 +2,9 @@
 
 const data = window.parliamentResults;
 const sources = [
-  ["italia", "Italy"],
   ["assemblee", "Assemblée nationale"],
   ["senat", "Sénat"],
+  ["italia", "Italy"],
   ["uk_commons", "UK Commons"],
   ["us_congress", "US Congress"],
 ];
@@ -25,7 +25,7 @@ function plot(container, rows, options) {
   const list = element("ul", bars ? "chart-list bar-list" : "chart-list");
   const position = (value) => 100 * (value - min) / (max - min);
   for (const row of rows) {
-    const line = element("li", "chart-row" + (row.key === "italia" ? " italia" : ""));
+    const line = element("li", "chart-row");
     const value = row.estimate.value * scale;
     const label = element("span", "chart-label", row.label);
     const track = element("span", "chart-track");
@@ -88,7 +88,7 @@ function render() {
     item.textContent = value.toFixed(Number(item.dataset.digits));
   }
   for (const metric of ["arousal", "tail", "dominance", "emotional_shift"]) {
-    const rows = sources.map(([key, label]) => ({key, label, estimate: data.estimates.all[key][metric]}));
+    const rows = sources.map(([key, label]) => ({label, estimate: data.estimates.all[key][metric]}));
     const change = metric === "emotional_shift";
     const scale = change ? 100 : 1;
     const step = change ? 0.25 : 0.01;

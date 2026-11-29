@@ -35,9 +35,7 @@ h1 { font-size: clamp(3.45rem, 6.7vw, 6rem); max-width: 12ch; }
 .primary { display: inline-flex; align-items: center; font-weight: 740; border-radius: .43rem; background: var(--teal); color: white; padding: .55rem .95rem; text-decoration: none; }
 .primary:hover { background: #1b484a; }
 .hero-finding { background: var(--soft); border: 1px solid #e8d3c8; border-radius: .7rem; padding: clamp(1.3rem, 3.2vw, 2.3rem); }
-.hero-finding .eyebrow { color: var(--accent); }
-.stat { display: block; font: 400 clamp(3.1rem, 6vw, 5rem)/1 var(--serif); letter-spacing: -.055em; color: var(--accent); margin-block: .3rem .45rem; }
-.finding-text { font-size: 1.22rem; font-weight: 760; line-height: 1.3; }
+.finding-text { font-size: 1.45rem; font-weight: 760; line-height: 1.3; }
 .finding-detail { color: var(--muted); margin-top: .45rem; }
 .scope { grid-column: 1 / -1; border-block: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding-block: .9rem; }
 .scope div { padding-inline: 1.3rem; border-left: 1px solid var(--line); }
@@ -58,13 +56,11 @@ h1 { font-size: clamp(3.45rem, 6.7vw, 6rem); max-width: 12ch; }
 .chart-description { color: var(--muted); font-size: .92rem; margin: .27rem 0 .85rem; line-height: 1.4; }
 .chart-list { padding: 0; margin: 0; list-style: none; }
 .chart-row { display: grid; grid-template-columns: minmax(7.05rem,1fr) 1.5fr 3.2rem; align-items: center; gap: .65rem; min-height: 2rem; border-top: 1px solid #e9ede8; font-size: .9rem; }
-.chart-row.italia { color: var(--accent); font-weight: 770; }
 .chart-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 720; }
 .chart-track { position: relative; height: .35rem; border-radius: 1rem; background: #e5ebe7; }
 .chart-interval, .chart-dot, .bar-fill, .bar-zero { position: absolute; top: 50%; transform: translateY(-50%); }
 .chart-interval { height: 2px; background: var(--teal); }
 .chart-dot { width: .54rem; height: .54rem; background: var(--teal); border: 1px solid white; border-radius: 50%; transform: translate(-50%,-50%); }
-.italia .chart-interval, .italia .chart-dot { background: var(--accent); }
 .axis-row { color: var(--muted); min-height: auto; border: 0; margin-top: .28rem; font-size: .77rem; }
 .axis-labels { display: flex; justify-content: space-between; grid-column: 2; }
 .bar-list .chart-row, .axis-row.bar-list { grid-template-columns: minmax(7.65rem,1fr) 1.5fr 4.4rem; }
