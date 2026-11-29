@@ -30,7 +30,7 @@ STYLES = {
     "cover": ParagraphStyle("Cover", fontName="Times-Roman", fontSize=41, leading=43,
                               textColor=INK, spaceAfter=12),
     "subtitle": ParagraphStyle("Subtitle", fontName="Helvetica", fontSize=17, leading=24,
-                                textColor=MUTED, spaceAfter=20),
+                                textColor=MUTED, spaceAfter=14),
     "head": ParagraphStyle("Head", fontName="Times-Roman", fontSize=18, leading=21.5,
                              textColor=INK, spaceBefore=9, spaceAfter=4),
     "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10.4, leading=14.6,
@@ -103,6 +103,9 @@ def page(canvas, doc):
 
 def build(results_path, output_path):
     data = json.loads(results_path.read_text(encoding="utf-8"))
+    model = json.loads(results_path.with_name("debate_model.json").read_text(encoding="utf-8"))
+    text_accuracy = model["metrics"]["text"]["balanced_accuracy"] * 100
+    baseline_accuracy = model["metrics"]["baseline"]["balanced_accuracy"] * 100
     profiles = data["estimates"]["all"]
     title_test = data["contrasts"]["validation"]["en"]
     topics = data["italian_topics"]["phases"]["all"]["estimates"]
@@ -149,9 +152,16 @@ def build(results_path, output_path):
             "wording and can vary with translation, procedure, and topic coverage."
         ),
         para(
-            'Sources include the Hi!ckathon transcripts and companion dictionaries, '
+            "A TF-IDF logistic regression distinguished Prime Minister’s Questions from departmental "
+            f"questions on held-out sittings with {text_accuracy:.1f}% balanced accuracy. "
+            f"The length-and-coverage baseline scored {baseline_accuracy:.1f}%."
+        ),
+        para(
+            'Sources include the Hi!ckathon data, '
             '<link href="https://saifmohammad.com/WebPages/nrc-vad.html" color="#225b47">NRC VAD lexicon</link>, and '
-            '<link href="https://documenti.camera.it/leg17/resoconti/assemblea/html/sed0375/stenografico.htm" color="#225b47">Camera dei deputati transcript</link>.',
+            '<link href="https://documenti.camera.it/leg17/resoconti/assemblea/html/sed0375/stenografico.htm" color="#225b47">Camera transcript</link>.<br/>'
+            'Contains Parliamentary information licensed under the '
+            '<link href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" color="#225b47">Open Parliament Licence v3.0</link>.',
             "ref"
         ),
     ]

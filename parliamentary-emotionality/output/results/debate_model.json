@@ -1,0 +1,24 @@
+{
+  "model": "TF-IDF unigram/bigram logistic regression",
+  "baseline": "Logistic regression using log word count and NRC coverage",
+  "n": 931,
+  "dates": 36,
+  "folds": 6,
+  "pmqs": 422,
+  "departmental": 509,
+  "metrics": {
+    "baseline": {
+      "balanced_accuracy": 0.7113124889431,
+      "roc_auc": 0.7747046061881395
+    },
+    "text": {
+      "balanced_accuracy": 0.8456456764029461,
+      "roc_auc": 0.923411763610462
+    }
+  },
+  "balanced_accuracy_gain": {
+    "value": 0.13433318745984613,
+    "low": 0.0920184436753967,
+    "high": 0.17840404056194775
+  }
+}

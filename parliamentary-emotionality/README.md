@@ -21,6 +21,7 @@ Run from this directory with Python 3.10+ and Poppler’s `pdftoppm` on the path
 python -m pip install -r requirements.txt
 python analyze.py --data ../data
 python hansard_context.py --data ../data --match-map replication/hansard_join.csv --out output/results
+python debate_model.py --data ../data
 python build.py
 ```
 
@@ -43,6 +44,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 - Italy is included in the main weights and sample. The Italy topic check compares immigration and asylum with public finance using the Italian columns of the supplied topic dictionary. Three sample matches to Camera records verify the provenance of those excerpts. The file has no source or ID field. The supplied applause cue stays zero throughout Italy despite the presence of `applausi`, so the source result omits the Italian applause cue and bilingual address cue.
 - `score_v2` is the NRC v2.1 reconstruction of the positive, high-arousal word share. `score_mask` removes only the title token in explicit address forms. `score_no_titles` removes “speaker” and “president” in every context as a broader sensitivity check.
 - The Hansard results compare PMQs with departmental oral questions in 36 matched Wednesday sittings in 2018. The two specifications use different weighting. Estimates are descriptive of the matched contributions.
+- `debate_model.py` trains a TF-IDF logistic regression to classify the two official debate formats. It uses one excerpt per matched contribution, masks explicit format cues, and holds out complete sittings across six folds. It compares balanced accuracy and ROC AUC with a length-and-coverage baseline. The paired interval resamples held-out predictions by sitting date. Model scores describe format classification on the matched 2018 subset.
 - The project reports lexical tone and activation. It uses no official emotion labels. Raw transcripts and lexicon archives are excluded from the web bundle.
 
 ## Sources

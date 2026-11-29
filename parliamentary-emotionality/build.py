@@ -41,6 +41,9 @@ def main():
 
     study = get_hansard(hansard_csv)
     data["hansard"] = {"negative": study["length_coverage_adjusted", "ctx_negative_high_arousal_fraction"]["value"]}
+    model = results.with_name("debate_model.json")
+    data["debate_model"] = json.loads(model.read_text(encoding="utf-8"))
+    shutil.copyfile(model, assets / model.name)
     (assets / "data.js").write_text(
         "window.parliamentResults = " + json.dumps(data, ensure_ascii=True) + ";\n",
         encoding="utf-8",

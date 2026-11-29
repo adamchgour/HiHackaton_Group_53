@@ -96,6 +96,7 @@
       <aside class="context-callout">
         <h3>A separate check in the UK</h3>
         <p>Official Hansard records let us compare two debate formats within the Commons. On 36 sitting days, Prime Minister’s Questions had <strong data-value="hansard.negative" data-digits="2" data-scale="100"></strong> percentage points more negative, high-activation words than departmental questions after adjustment.</p>
+        <p>A text classifier identified the two formats with <strong><span data-value="debate_model.metrics.text.balanced_accuracy" data-digits="1" data-scale="100"></span>% balanced accuracy</strong> on held-out sitting dates. A model using only length and dictionary coverage scored <span data-value="debate_model.metrics.baseline.balanced_accuracy" data-digits="1" data-scale="100"></span>%. <a href="assets/debate_model.json" download>Model results</a></p>
         <p class="note"><a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Contains Parliamentary information licensed under the Open Parliament Licence v3.0.</a></p>
       </aside>
     </section>
@@ -111,6 +112,7 @@
         <p>For the five-source comparison, the supplied dictionary scores use English renderings of the texts. Transcription and translation can shift the numbers, so we interpret them as measures of wording in these datasets.</p>
         <p>The Italian word <em>applausi</em> appears in <span data-count="applause"></span> excerpts, while the supplied applause flag stays at zero in Italy. We treated that flag as unavailable for Italy.</p>
         <p>The broad topic tags leave many excerpts unmatched. The Italian topic comparison uses excerpts identified with either immigration and asylum or public finance and aligns them by period, length, and dictionary coverage.</p>
+        <p>The format classifier uses TF-IDF word features and logistic regression on 931 matched Commons contributions. We removed explicit format phrases and held out whole sitting dates. Balanced accuracy gives both formats equal weight.</p>
         <p><a href="https://documenti.camera.it/leg17/resoconti/assemblea/html/sed0375/stenografico.htm">Camera dei deputati transcript, 11 February 2015</a> · <a href="https://hansard-api.parliament.uk/swagger/ui/index">Hansard API</a> · <a href="https://saifmohammad.com/WebPages/nrc-vad.html">NRC VAD lexicon</a></p>
       </details>
       <div class="downloads">

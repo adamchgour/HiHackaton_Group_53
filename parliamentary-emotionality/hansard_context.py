@@ -135,9 +135,9 @@ def find_matches(data, cache):
     return pd.DataFrame(rows), counts
 
 
-def restore_matches(data, match_map):
+def restore_matches(data, match_map, include_text=False):
     manifest = pd.read_csv(match_map)
-    eligible = pd.concat(source_rows(data, manifest.date.unique()), ignore_index=True)
+    eligible = pd.concat(source_rows(data, manifest.date.unique(), include_text), ignore_index=True)
     joined = manifest.merge(eligible, on=KEYS, how="left", validate="one_to_one", indicator=True)
     if not joined["_merge"].eq("both").all():
         raise ValueError("Match manifest contains IDs absent from the supplied files")
