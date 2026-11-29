@@ -18,8 +18,9 @@
       <a class="identity" href="#overview"><img src="favicon.ico" alt="" width="30" height="30">The language of parliament</a>
       <nav aria-label="Study sections">
         <a href="#comparison">Compare</a>
+        <a href="#emotion">Emotion</a>
         <a href="#language">Word choice</a>
-        <a href="#context">Debate topics</a>
+        <a href="#context">Topics</a>
       </nav>
       <a class="paper-link" href="assets/white-paper.pdf">White paper</a>
     </div>
@@ -65,6 +66,27 @@
       <p class="note">The two charts use different ranges on the same 0–1 scale. Lines show 95% uncertainty intervals. Each comparison uses the same mix of years, excerpt lengths, and dictionary coverage.</p>
     </section>
 
+    <section class="shell section" id="emotion" aria-labelledby="emotion-heading">
+      <header class="section-heading">
+        <h2 id="emotion-heading">Where emotional wording appears</h2>
+        <p>Dominance measures how much control the words convey. We also compare the share of clearly positive or negative words in the opening and closing thirds of each excerpt.</p>
+      </header>
+      <div class="comparison-grid">
+        <figure class="card chart-card">
+          <figcaption>Dominance</figcaption>
+          <p class="chart-description">Average dictionary score, from 0 to 1.</p>
+          <div id="dominance-chart"></div>
+        </figure>
+        <figure class="card chart-card change-chart">
+          <figcaption>Change in emotional wording</figcaption>
+          <p class="chart-description">Closing third minus opening third. Positive values mean emotional words are more common at the end.</p>
+          <div id="emotional_shift-chart"></div>
+        </figure>
+      </div>
+      <p class="note">From opening to closing, the share of emotional words fell by <strong><span data-value="estimates.all.italia.emotional_shift.value" data-digits="2" data-scale="-100"></span> percentage points in Italy</strong> and rose by <strong><span data-value="estimates.all.us_congress.emotional_shift.value" data-digits="2" data-scale="100"></span> points in Congress</strong>. Both patterns also appeared on validation dates.</p>
+      <p class="note">Lines show 95% uncertainty intervals. The position measure follows words within one transcript excerpt.</p>
+    </section>
+
     <section class="shell section" id="language" aria-labelledby="language-heading">
       <div class="story">
         <header class="section-heading">
@@ -85,6 +107,7 @@
         <header class="section-heading">
           <h2 id="context-heading">What’s being debated matters in Italy.</h2>
           <p>In comparable Italian excerpts, immigration and asylum discussions had about twice the share of negative, high-activation words as public-finance discussions.</p>
+          <p>On validation dates, immigration and asylum excerpts also scored <span data-value="italian_topics.phases.validation.contrast.dominance.value" data-digits="3" data-scale="-1"></span> lower on dominance.</p>
           <p class="note">We assigned these two topics using the Italian terms in the supplied topic dictionary.</p>
         </header>
         <figure class="card chart-card">
@@ -112,6 +135,7 @@
         <p>For the five-source comparison, the supplied dictionary scores use English renderings of the texts. Transcription and translation can shift the numbers, so we interpret them as measures of wording in these datasets.</p>
         <p>The Italian word <em>applausi</em> appears in <span data-count="applause"></span> excerpts, while the supplied applause flag stays at zero in Italy. We treated that flag as unavailable for Italy.</p>
         <p>The broad topic tags leave many excerpts unmatched. The Italian topic comparison uses excerpts identified with either immigration and asylum or public finance and aligns them by period, length, and dictionary coverage.</p>
+        <p>For the position measures, a word counts as emotional when its NRC valence is more than 0.10 away from neutral. The estimate table includes opening and closing densities and the average length of contiguous runs of these words.</p>
         <p>The format classifier uses TF-IDF word features and logistic regression on 931 matched Commons contributions. We removed explicit format phrases and held out whole sitting dates. Balanced accuracy gives both formats equal weight.</p>
         <p><a href="https://documenti.camera.it/leg17/resoconti/assemblea/html/sed0375/stenografico.htm">Camera dei deputati transcript, 11 February 2015</a> · <a href="https://hansard-api.parliament.uk/swagger/ui/index">Hansard API</a> · <a href="https://saifmohammad.com/WebPages/nrc-vad.html">NRC VAD lexicon</a></p>
       </details>

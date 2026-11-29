@@ -23,6 +23,11 @@ METRICS = {
     "valence": "nrc_V_mean",
     "arousal": "nrc_A_mean",
     "tail": "nrc_A_q90",
+    "dominance": "nrc_D_mean",
+    "emotional_open": "ctx_emotional_word_density_first_third",
+    "emotional_close": "ctx_emotional_word_density_last_third",
+    "emotional_shift": "ctx_emotional_first_last_gap",
+    "emotional_run": "ctx_emotional_run_mean",
     "extremity": "nrc_V_mean_abs_neutral",
     "positive": "ctx_positive_high_arousal_fraction",
     "negative": "ctx_negative_high_arousal_fraction",
@@ -295,8 +300,8 @@ def standardized(frame, weights, draws, sources=SOURCES, pairs=PAIRS, strata=STR
 
 
 def point_sensitivity(frame, weights):
-    outcomes = ["valence", "arousal", "tail", "positive", "negative", "score_v2", "score_mask",
-                "score_no_titles", "native_v1_a"]
+    outcomes = ["valence", "arousal", "tail", "dominance", "emotional_shift", "emotional_run",
+                "positive", "negative", "score_v2", "score_mask", "score_no_titles", "native_v1_a"]
 
     def contrast(rows):
         averages = rows.groupby(STRATA + ["source"])[outcomes].mean().unstack("source")
@@ -383,7 +388,8 @@ def italian_topic_contrast(frame, draws):
         subset = rows if phase == "all" else rows.loc[rows.phase.eq(phase)]
         estimates, contrasts = standardized(
             subset, weights, draws, sources, {"immigration_minus_finance": sources}, strata,
-            ("valence", "arousal", "tail", "positive", "negative", "native_v1_a"),
+            ("valence", "arousal", "tail", "dominance", "emotional_shift", "emotional_run",
+             "positive", "negative", "native_v1_a"),
         )
         result[phase] = {
             "n": {key: int(value) for key, value in subset.groupby("source").size().items()},

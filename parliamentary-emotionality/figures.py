@@ -252,7 +252,8 @@ def estimate_facets(estimates, rows, panels):
         label(drawing, left, top + 21, title, size=16, bold=True)
         scores = [estimates[key][metric] for key, _, _ in rows]
         bounds = [score[part] * scale for score in scores for part in ("low", "value", "high")]
-        x = axis(drawing, bounds, unit, include_zero=False, percent=scale == 100,
+        x = axis(drawing, bounds, unit, include_zero=metric == "emotional_shift",
+                 percent=scale == 100 and metric != "emotional_shift",
                  left=left, right=right, bottom=bottom, top=top)
         for i, ((_, _, emphasized), score) in enumerate(zip(rows, scores)):
             y = top - (i + 0.5) * (top - bottom) / len(rows)
@@ -277,6 +278,19 @@ def five_source_arousal(data):
     ), (
         ("arousal", "Mean arousal", 1, "NRC score", "{:.3f}"),
         ("tail", "Upper-tail arousal", 1, "NRC score", "{:.3f}"),
+    ))
+
+
+def emotion_profile(data):
+    return estimate_facets(data["estimates"]["all"], (
+        ("italia", "Italy", True),
+        ("assemblee", "Assemblée nationale", False),
+        ("senat", "Sénat", False),
+        ("uk_commons", "UK Commons", False),
+        ("us_congress", "US Congress", False),
+    ), (
+        ("dominance", "Dominance", 1, "NRC score", "{:.3f}"),
+        ("emotional_shift", "Closing minus opening", 100, "Percentage points", "{:+.2f}"),
     ))
 
 
@@ -327,6 +341,8 @@ def write_figures(results_path, output_dir):
     }
     if "italia" in data["estimates"]["all"]:
         drawings["five_source_arousal"] = five_source_arousal
+        if "dominance" in data["estimates"]["all"]["italia"]:
+            drawings["emotion_profile"] = emotion_profile
     if "italian_topics" in data:
         drawings["italy_topics"] = italy_topics
     hansard_path = results_path.with_name("hansard_estimates.csv")

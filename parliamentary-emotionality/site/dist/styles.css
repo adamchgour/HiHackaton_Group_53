@@ -68,6 +68,7 @@ h1 { font-size: clamp(3.45rem, 6.7vw, 6rem); max-width: 12ch; }
 .axis-row { color: var(--muted); min-height: auto; border: 0; margin-top: .28rem; font-size: .77rem; }
 .axis-labels { display: flex; justify-content: space-between; grid-column: 2; }
 .bar-list .chart-row, .axis-row.bar-list { grid-template-columns: minmax(7.65rem,1fr) 1.5fr 4.4rem; }
+.change-chart .chart-row { grid-template-columns: minmax(7.05rem,1fr) 1.5fr 4.5rem; }
 .bar-list .chart-row { min-height: 2.5rem; }
 .bar-fill { background: var(--teal); height: .58rem; border-radius: .15rem; }
 .bar-fill.negative, .bar-fill.accent { background: var(--accent); }

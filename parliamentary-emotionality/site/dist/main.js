@@ -43,6 +43,11 @@ function plot(container, rows, options) {
         track.append(marker);
       }
     } else {
+      if (min < 0 && max > 0) {
+        const marker = element("i", "bar-zero");
+        marker.style.left = position(0) + "%";
+        track.append(marker);
+      }
       const interval = element("i", "chart-interval");
       const low = position(row.estimate.low * scale);
       const high = position(row.estimate.high * scale);
@@ -82,12 +87,19 @@ function render() {
     const value = get(item.dataset.value) * Number(item.dataset.scale || 1);
     item.textContent = value.toFixed(Number(item.dataset.digits));
   }
-  for (const metric of ["arousal", "tail"]) {
+  for (const metric of ["arousal", "tail", "dominance", "emotional_shift"]) {
     const rows = sources.map(([key, label]) => ({key, label, estimate: data.estimates.all[key][metric]}));
-    const min = Math.floor(Math.min(...rows.map((row) => row.estimate.low)) * 100) / 100;
-    const max = Math.ceil(Math.max(...rows.map((row) => row.estimate.high)) * 100) / 100;
+    const change = metric === "emotional_shift";
+    const scale = change ? 100 : 1;
+    const step = change ? 0.25 : 0.01;
+    const low = Math.min(...rows.map((row) => row.estimate.low * scale), ...(change ? [0] : []));
+    const high = Math.max(...rows.map((row) => row.estimate.high * scale), ...(change ? [0] : []));
+    const min = Math.floor(low / step) * step;
+    const max = Math.ceil(high / step) * step;
     plot(document.getElementById(metric + "-chart"), rows, {
-      scale: 1, min, max, format: (v) => v.toFixed(3), axisLabels: [min.toFixed(2), max.toFixed(2)]
+      scale, min, max,
+      format: change ? (v) => signed(v, 2) + " pp" : (v) => v.toFixed(3),
+      axisLabels: [min, max].map((v) => v.toFixed(2) + (change ? " pp" : "")),
     });
   }
 

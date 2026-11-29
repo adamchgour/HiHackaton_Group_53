@@ -113,6 +113,8 @@ def build(results_path, output_path):
     italy_n = data["n"]["all"]["italia"]
     marks = topics["immigration"]["negative"]["value"] * 100
     finance = topics["finance"]["negative"]["value"] * 100
+    italy_shift = profiles["italia"]["emotional_shift"]["value"] * -100
+    us_shift = profiles["us_congress"]["emotional_shift"]["value"] * 100
     story = [
         para("HI!CKATHON 2026  /  TEAM 53", "label"),
         para(TITLE, "cover"),
@@ -120,12 +122,17 @@ def build(results_path, output_path):
         para(
             f"<b>Italy leads on average activation ({profiles['italia']['arousal']['value']:.3f}).</b> "
             "The US Congress and UK Commons score higher for the most activating words within each "
-            "excerpt. On average positivity, Italy sits between the French and English-language sources."
+            "excerpt. The US also leads on dominance, the degree of control conveyed by words."
         ),
         figure(
             figures.five_source_arousal(data),
             "<b>Reading the chart.</b> Activation is a dictionary rating on a 0-1 scale. The right "
             "panel averages the 90th-percentile word score within each excerpt. Whiskers show 95% intervals."
+        ),
+        para(
+            "From opening to closing thirds, the share of clearly positive or negative words "
+            f"fell by <b>{italy_shift:.2f} percentage points in Italy</b> and rose by "
+            f"<b>{us_shift:.2f} points in the US Congress</b>."
         ),
         para("Formal titles can flip the result", "head"),
         para(
@@ -138,18 +145,16 @@ def build(results_path, output_path):
         para(
             f"Negative, highly activating words made up <b>{marks:.2f}%</b> of dictionary matches in "
             f"immigration and asylum excerpts, compared with <b>{finance:.2f}%</b> in public finance. "
-            "We assigned topics using the Italian terms in the supplied topic dictionary."
+            "We assigned topics using the supplied Italian dictionary."
         ),
         para("How we compared the sources", "head"),
         para(
             f"We compared {total:,} excerpts from 2008 to 2018, including {italy_n:,} from Italy’s "
-            "Chamber of Deputies. Each source received the same mix of years, excerpt lengths, and "
-            "dictionary coverage. We checked the findings on separate dates and estimated uncertainty "
-            "by reweighting calendar months."
+            "Chamber of Deputies. We aligned year, length, and dictionary coverage, checked findings "
+            "on separate dates, and estimated uncertainty by reweighting calendar months."
         ),
         para(
-            "The main dictionary scores use English renderings. The estimates describe transcript "
-            "wording and can vary with translation, procedure, and topic coverage."
+            "The dictionary scores describe wording in English renderings, including translated excerpts."
         ),
         para(
             "A TF-IDF logistic regression distinguished Prime Minister’s Questions from departmental "
