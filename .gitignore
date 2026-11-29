@@ -1,0 +1,4 @@
+/data/
+.DS_Store
+__pycache__/
+/parliamentary-emotionality/site/.openai/hosting.json

@@ -1,0 +1,240 @@
+date,split,status,n
+2018-12-19,train,unique,80
+2018-07-04,train,unique,75
+2018-07-18,train,unique,65
+2018-03-28,train,unique,64
+2018-01-31,train,unique,61
+2018-03-14,train,unique,60
+2018-02-21,train,unique,59
+2018-06-13,train,unique,58
+2018-12-05,train,unique,54
+2018-02-28,train,unique,54
+2018-05-23,train,unique,53
+2018-07-11,train,unique,53
+2018-03-07,train,unique,53
+2018-05-09,train,unique,52
+2018-06-20,train,unique,51
+2018-09-05,train,unique,51
+2018-10-24,train,unique,51
+2018-05-02,train,unique,48
+2018-06-27,train,unique,47
+2018-10-17,train,unique,46
+2018-11-21,train,unique,45
+2018-01-10,train,unique,45
+2018-02-07,train,unique,45
+2018-09-12,train,unique,44
+2018-11-28,train,unique,43
+2018-04-18,train,unique,41
+2018-06-06,train,unique,41
+2018-10-31,train,unique,41
+2018-05-16,train,unique,39
+2018-01-24,train,unique,39
+2018-10-10,train,unique,36
+2018-01-17,train,unique,36
+2018-04-25,train,unique,35
+2018-03-21,train,unique,35
+2018-11-14,train,unique,35
+2018-12-12,train,unique,34
+2018-07-18,test,unique,29
+2018-01-31,test,unique,28
+2018-05-09,train,unmatched,27
+2018-03-28,test,unique,26
+2018-03-07,test,unique,26
+2018-12-19,test,unique,25
+2018-05-23,test,unique,25
+2018-12-05,test,unique,25
+2018-05-09,test,unique,25
+2018-05-02,train,unmatched,24
+2018-02-21,test,unique,24
+2018-02-07,test,unique,24
+2018-10-31,train,unmatched,24
+2018-07-04,test,unique,24
+2018-09-12,test,unique,24
+2018-01-17,test,unique,23
+2018-01-10,test,unique,23
+2018-11-21,train,unmatched,23
+2018-03-14,test,unique,23
+2018-05-16,test,unique,23
+2018-10-17,test,unique,23
+2018-11-14,test,unique,22
+2018-06-20,test,unique,22
+2018-06-06,test,unique,22
+2018-09-05,test,unique,22
+2018-01-24,train,unmatched,21
+2018-11-21,test,unique,21
+2018-02-21,train,unmatched,21
+2018-05-02,test,unique,20
+2018-06-13,test,unique,20
+2018-12-19,train,unmatched,20
+2018-03-21,test,unique,20
+2018-01-24,test,unique,20
+2018-02-28,test,unique,20
+2018-11-28,test,unique,19
+2018-02-28,train,unmatched,19
+2018-06-27,test,unique,19
+2018-01-10,train,unmatched,17
+2018-10-10,test,unique,17
+2018-09-12,train,unmatched,17
+2018-04-25,test,unique,17
+2018-02-07,train,unmatched,17
+2018-01-17,train,unmatched,16
+2018-12-05,train,unmatched,16
+2018-10-24,train,unmatched,16
+2018-06-20,train,unmatched,15
+2018-10-24,test,unique,15
+2018-07-11,test,unique,15
+2018-06-06,train,unmatched,14
+2018-04-18,test,unique,14
+2018-07-04,train,unmatched,14
+2018-10-10,train,unmatched,14
+2018-11-14,train,unmatched,13
+2018-04-18,train,unmatched,13
+2018-06-27,train,unmatched,12
+2018-03-14,train,unmatched,12
+2018-07-18,train,unmatched,12
+2018-12-12,train,unmatched,12
+2018-03-07,train,unmatched,12
+2018-04-25,train,unmatched,11
+2018-06-27,test,unmatched,11
+2018-01-10,test,unmatched,11
+2018-12-19,test,unmatched,11
+2018-03-28,train,unmatched,11
+2018-05-09,test,unmatched,11
+2018-04-25,test,unmatched,10
+2018-02-07,test,unmatched,10
+2018-05-23,train,unmatched,10
+2018-03-21,train,unmatched,10
+2018-01-24,test,unmatched,10
+2018-07-04,train,fewer than 10 normalized words,9
+2018-10-17,train,unmatched,9
+2018-10-31,test,unique,9
+2018-05-16,train,unmatched,9
+2018-12-12,test,unique,9
+2018-05-02,test,unmatched,8
+2018-04-18,test,unmatched,8
+2018-02-28,test,unmatched,8
+2018-11-28,train,unmatched,8
+2018-07-04,test,unmatched,8
+2018-11-14,test,unmatched,8
+2018-10-31,test,unmatched,7
+2018-10-17,train,fewer than 10 normalized words,7
+2018-06-13,train,fewer than 10 normalized words,7
+2018-06-13,train,unmatched,6
+2018-12-19,train,fewer than 10 normalized words,6
+2018-06-20,test,unmatched,6
+2018-01-31,train,unmatched,6
+2018-12-19,test,fewer than 10 normalized words,6
+2018-07-11,train,fewer than 10 normalized words,6
+2018-09-12,test,unmatched,6
+2018-11-21,test,unmatched,6
+2018-10-10,test,unmatched,6
+2018-12-05,train,fewer than 10 normalized words,6
+2018-10-17,test,fewer than 10 normalized words,6
+2018-02-21,test,unmatched,5
+2018-07-04,test,fewer than 10 normalized words,5
+2018-11-21,train,fewer than 10 normalized words,5
+2018-07-11,train,unmatched,5
+2018-07-18,train,fewer than 10 normalized words,5
+2018-06-13,test,unmatched,5
+2018-02-28,train,fewer than 10 normalized words,5
+2018-01-31,test,unmatched,5
+2018-09-05,train,unmatched,5
+2018-06-06,test,unmatched,5
+2018-03-07,test,unmatched,5
+2018-02-07,test,fewer than 10 normalized words,5
+2018-03-28,train,fewer than 10 normalized words,5
+2018-05-23,test,unmatched,5
+2018-05-16,train,fewer than 10 normalized words,5
+2018-03-21,test,unmatched,5
+2018-03-07,train,fewer than 10 normalized words,5
+2018-10-24,test,unmatched,4
+2018-01-31,test,fewer than 10 normalized words,4
+2018-10-24,train,fewer than 10 normalized words,4
+2018-10-31,test,fewer than 10 normalized words,4
+2018-03-28,test,unmatched,4
+2018-01-17,test,unmatched,4
+2018-03-21,train,fewer than 10 normalized words,4
+2018-05-02,train,fewer than 10 normalized words,4
+2018-11-28,test,unmatched,4
+2018-03-21,test,fewer than 10 normalized words,4
+2018-06-13,test,fewer than 10 normalized words,4
+2018-12-05,test,unmatched,4
+2018-05-23,train,fewer than 10 normalized words,4
+2018-09-12,train,fewer than 10 normalized words,3
+2018-03-28,test,fewer than 10 normalized words,3
+2018-04-18,train,fewer than 10 normalized words,3
+2018-04-25,train,fewer than 10 normalized words,3
+2018-10-17,test,unmatched,3
+2018-05-09,test,fewer than 10 normalized words,3
+2018-05-09,train,fewer than 10 normalized words,3
+2018-12-12,train,fewer than 10 normalized words,3
+2018-10-24,test,fewer than 10 normalized words,3
+2018-01-10,test,fewer than 10 normalized words,3
+2018-06-20,train,fewer than 10 normalized words,3
+2018-07-11,test,unmatched,3
+2018-02-21,test,ambiguous,3
+2018-06-27,test,fewer than 10 normalized words,3
+2018-09-12,test,fewer than 10 normalized words,3
+2018-10-31,train,ambiguous,3
+2018-02-07,train,fewer than 10 normalized words,3
+2018-01-17,train,fewer than 10 normalized words,3
+2018-09-05,test,unmatched,3
+2018-06-27,test,ambiguous,3
+2018-11-14,train,fewer than 10 normalized words,2
+2018-01-10,train,fewer than 10 normalized words,2
+2018-12-12,test,unmatched,2
+2018-12-12,test,fewer than 10 normalized words,2
+2018-11-28,train,ambiguous,2
+2018-01-24,train,fewer than 10 normalized words,2
+2018-07-18,test,unmatched,2
+2018-01-31,train,fewer than 10 normalized words,2
+2018-09-05,test,fewer than 10 normalized words,2
+2018-06-06,train,fewer than 10 normalized words,2
+2018-03-07,test,ambiguous,2
+2018-05-23,test,fewer than 10 normalized words,2
+2018-03-14,test,fewer than 10 normalized words,2
+2018-06-27,train,fewer than 10 normalized words,2
+2018-02-28,test,fewer than 10 normalized words,2
+2018-03-14,test,unmatched,2
+2018-07-11,test,fewer than 10 normalized words,2
+2018-07-18,test,fewer than 10 normalized words,2
+2018-03-14,train,fewer than 10 normalized words,2
+2018-04-18,test,fewer than 10 normalized words,2
+2018-09-05,train,ambiguous,2
+2018-05-02,test,fewer than 10 normalized words,2
+2018-12-12,test,ambiguous,1
+2018-04-25,test,fewer than 10 normalized words,1
+2018-12-05,train,ambiguous,1
+2018-04-25,train,ambiguous,1
+2018-01-17,test,fewer than 10 normalized words,1
+2018-05-02,train,ambiguous,1
+2018-03-14,train,ambiguous,1
+2018-12-19,test,ambiguous,1
+2018-05-16,test,unmatched,1
+2018-05-09,train,ambiguous,1
+2018-05-16,test,ambiguous,1
+2018-06-06,test,fewer than 10 normalized words,1
+2018-12-12,train,ambiguous,1
+2018-05-23,train,ambiguous,1
+2018-11-28,train,fewer than 10 normalized words,1
+2018-12-05,test,fewer than 10 normalized words,1
+2018-07-18,train,ambiguous,1
+2018-01-31,train,ambiguous,1
+2018-02-07,test,ambiguous,1
+2018-10-10,train,fewer than 10 normalized words,1
+2018-10-10,train,ambiguous,1
+2018-10-10,test,fewer than 10 normalized words,1
+2018-09-12,test,ambiguous,1
+2018-09-05,train,fewer than 10 normalized words,1
+2018-01-31,test,ambiguous,1
+2018-02-21,test,fewer than 10 normalized words,1
+2018-12-05,test,ambiguous,1
+2018-07-11,train,ambiguous,1
+2018-11-21,train,ambiguous,1
+2018-02-21,train,ambiguous,1
+2018-11-28,test,fewer than 10 normalized words,1
+2018-06-20,train,ambiguous,1
+2018-06-20,test,fewer than 10 normalized words,1
+2018-06-13,test,ambiguous,1
+2018-10-17,train,ambiguous,1
+2018-01-10,test,ambiguous,1
