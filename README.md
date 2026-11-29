@@ -2,6 +2,8 @@
 
 Self-contained pipeline predicting continuous **Valence** (`valence_chunks_weighted_mean`) and **Arousal** (`arousal_chunks_weighted_mean`) in `[0, 1]` for all `372,812` test speeches in `x_test_final.csv`, using zero pretrained models.
 
+Link to the website for part 2 of the project: [Parliamentary Emotionality](https://adamchgour.github.io/parliamentary-emotionality/)
+
 ## Contents
 - `run_pipeline.py` — Complete standalone script (runs from scratch with `--retrain-all`, or reuses cached scratch Word2Vec/lexicons in `final/artifacts/`).
 - `data/` — Local open affect/sentiment datasets (`emobank.csv`, `warriner.csv`, `vader_lexicon.txt`, `goemotions/`, `sst5.parquet`, `tweeteval_sentiment.parquet`, `dair_emotion.parquet`, `npc_va.parquet`, `allocine_*.parquet`, `french_book_reviews_150k.parquet`).
