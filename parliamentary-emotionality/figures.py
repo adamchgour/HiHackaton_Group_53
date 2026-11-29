@@ -47,29 +47,32 @@ def line(drawing, x1, y1, x2, y2, color=GRID, width=0.9):
     drawing.add(Line(x1, y1, x2, y2, strokeColor=color, strokeWidth=width))
 
 
-def canvas():
-    drawing = Drawing(WIDTH, HEIGHT)
-    drawing.add(Rect(0, 0, WIDTH, HEIGHT, fillColor=PAPER, strokeColor=None))
+def canvas(height=HEIGHT):
+    drawing = Drawing(WIDTH, height)
+    drawing.add(Rect(0, 0, WIDTH, height, fillColor=PAPER, strokeColor=None))
     return drawing
 
 
-def horizontal_scale(bounds):
-    """Create a zero-inclusive scale with regular ticks and room around the marks."""
-    low, high = min(0, *bounds), max(0, *bounds)
+def horizontal_scale(bounds, include_zero=True):
+    """Create a scale with regular ticks and room around the marks."""
+    low, high = min(bounds), max(bounds)
+    if include_zero:
+        low, high = min(0, low), max(0, high)
     span = high - low
     rough_step = (span or 1.0) / 5
     magnitude = 10 ** math.floor(math.log10(rough_step))
     step = next(base * magnitude for base in (1, 2, 2.5, 5, 10) if base * magnitude >= rough_step)
-    start = math.floor((low - span * 0.035) / step) if low < 0 else 0
-    stop = math.ceil((high + span * 0.085) / step) if high > 0 else 0
+    start = math.floor((low - span * 0.035) / step) if low < 0 or not include_zero else 0
+    stop = math.ceil((high + span * 0.085) / step) if high > 0 or not include_zero else 0
     if start == stop:
         stop = start + 1
     ticks = [i * step for i in range(start, stop + 1)]
     return ticks, step
 
 
-def axis(drawing, bounds, unit, *, percent=False, left=LEFT, right=RIGHT, bottom=BOTTOM, top=TOP):
-    ticks, step = horizontal_scale(bounds)
+def axis(drawing, bounds, unit, *, percent=False, left=LEFT, right=RIGHT, bottom=BOTTOM, top=TOP,
+         include_zero=True):
+    ticks, step = horizontal_scale(bounds, include_zero)
 
     def position(value):
         return left + (value - ticks[0]) * (right - left) / (ticks[-1] - ticks[0])
@@ -90,7 +93,9 @@ def axis(drawing, bounds, unit, *, percent=False, left=LEFT, right=RIGHT, bottom
 
 
 def marker(drawing, x, y, color, shape):
-    if shape == "diamond":
+    if shape == "tick":
+        line(drawing, x, y - 6, x, y + 6, color, 2.8)
+    elif shape == "diamond":
         drawing.add(Polygon(
             [x, y + 6.6, x + 6.6, y, x, y - 6.6, x - 6.6, y],
             fillColor=color, strokeColor=PAPER, strokeWidth=1.05,
@@ -99,12 +104,12 @@ def marker(drawing, x, y, color, shape):
         drawing.add(Circle(x, y, 5.8, fillColor=color, strokeColor=PAPER, strokeWidth=1.05))
 
 
-def interval(drawing, x, y, estimate, scale, color, shape="circle"):
+def interval(drawing, x, y, estimate, scale, color, shape="circle", *, width=2.2):
     lo = x(estimate["low"] * scale)
     hi = x(estimate["high"] * scale)
-    line(drawing, lo, y, hi, y, color, 2.2)
-    line(drawing, lo, y - 4, lo, y + 4, color, 1.3)
-    line(drawing, hi, y - 4, hi, y + 4, color, 1.3)
+    line(drawing, lo, y, hi, y, color, width)
+    line(drawing, lo, y - 4, lo, y + 4, color, min(width, 1.3))
+    line(drawing, hi, y - 4, hi, y + 4, color, min(width, 1.3))
     marker(drawing, x(estimate["value"] * scale), y, color, shape)
 
 
@@ -151,11 +156,13 @@ def french_tail(data):
 def question_context(data):
     drawing = canvas()
     estimates = data["estimates"]["all"]
-    bounds = [estimates[source]["question"][key] * 100 for source, _ in SOURCES for key in ("value", "high")]
+    rows = (*SOURCES, ("italia", "Italy (Camera)")) if "italia" in estimates else SOURCES
+    bounds = [estimates[source]["question"][key] * 100 for source, _ in rows for key in ("value", "high")]
     x = axis(drawing, bounds, "Excerpts containing a question mark", percent=True)
     label(drawing, LEFT, 269.5, "Pooled estimate", size=12, fill=MUTED)
     label(drawing, RIGHT, 269.5, "95% interval", size=12, fill=MUTED, anchor="end")
-    for y, (source, name) in zip((222, 177, 132, 87), SOURCES):
+    for index, (source, name) in enumerate(rows):
+        y = TOP - (index + 0.5) * (TOP - BOTTOM) / len(rows)
         score = estimates[source]["question"]
         end = x(score["value"] * 100)
         label(drawing, LEFT - 17, y - 4.5, name, size=14, bold=True, anchor="end")
@@ -235,6 +242,73 @@ def hansard_context(estimates_path):
     return drawing
 
 
+def estimate_facets(estimates, rows, panels):
+    """Display two measures with shared row labels and separate numeric axes."""
+    drawing = canvas(height=274 if len(rows) == 5 else 231)
+    top = drawing.height - 51
+    bottom = 67
+    column_positions = ((174, 363, 414), (450, 645, 694))
+    for (metric, title, scale, unit, number), (left, right, value_x) in zip(panels, column_positions):
+        label(drawing, left, top + 21, title, size=16, bold=True)
+        scores = [estimates[key][metric] for key, _, _ in rows]
+        bounds = [score[part] * scale for score in scores for part in ("low", "value", "high")]
+        x = axis(drawing, bounds, unit, include_zero=False, percent=scale == 100,
+                 left=left, right=right, bottom=bottom, top=top)
+        for i, ((_, _, emphasized), score) in enumerate(zip(rows, scores)):
+            y = top - (i + 0.5) * (top - bottom) / len(rows)
+            color = RUST if emphasized else GREEN
+            interval(drawing, x, y, score, scale, color, "tick", width=1.45)
+            label(drawing, value_x, y - 5, number.format(score["value"] * scale), size=15, fill=color,
+                  bold=True, anchor="end")
+    for i, (_, name, emphasized) in enumerate(rows):
+        y = top - (i + 0.5) * (top - bottom) / len(rows)
+        label(drawing, 156, y - 5, name, size=15, fill=RUST if emphasized else INK, bold=emphasized, anchor="end")
+    return drawing
+
+
+def five_source_arousal(data):
+    """Show pooled NRC mean and upper-tail arousal on separate scales."""
+    return estimate_facets(data["estimates"]["all"], (
+        ("assemblee", "Assemblée nationale", False),
+        ("senat", "Sénat", False),
+        ("uk_commons", "UK Commons", False),
+        ("us_congress", "US Congress", False),
+        ("italia", "Italy (Camera)", True),
+    ), (
+        ("arousal", "Mean arousal", 1, "NRC score", "{:.3f}"),
+        ("tail", "Upper-tail arousal", 1, "NRC score", "{:.3f}"),
+    ))
+
+
+def title_reversal(data):
+    """Show the before/after title-masking contrast on validation dates."""
+    drawing = canvas(height=214)
+    estimates = data["contrasts"]["validation"]["en"]
+    rows = (
+        ("score_v2", "Before masking", GREEN, "circle", 143),
+        ("score_mask", "After masking", RUST, "diamond", 95),
+    )
+    bounds = [estimates[key][part] * 100 for key, *_ in rows for part in ("low", "value", "high")]
+    x = axis(drawing, bounds, "US Congress minus UK Commons (percentage points)", left=177, right=610, top=183)
+    for key, name, color, shape, y in rows:
+        score = estimates[key]
+        label(drawing, 158, y - 5, name, size=16, bold=True, anchor="end")
+        interval(drawing, x, y, score, 100, color, shape, width=1.65)
+        label(drawing, 686, y - 5, f'{score["value"] * 100:+.2f}', size=17, fill=color, bold=True, anchor="end")
+    return drawing
+
+
+def italy_topics(data):
+    """Compare the adjusted lexical scores of two topics in the Italian corpus."""
+    return estimate_facets(data["italian_topics"]["phases"]["all"]["estimates"], (
+        ("immigration", "Immigration", True),
+        ("finance", "Public finance", False),
+    ), (
+        ("valence", "Mean valence", 1, "NRC score", "{:.3f}"),
+        ("negative", "Negative, high-arousal words", 100, "Share of matched words", "{:.2f}%"),
+    ))
+
+
 def write_figures(results_path, output_dir):
     """Export 180-DPI PNGs and return their output paths."""
     output_dir = Path(output_dir)
@@ -249,7 +323,12 @@ def write_figures(results_path, output_dir):
         "french_tail": french_tail,
         "question_context": question_context,
         "topic_decomposition": topic_decomposition,
+        "title_reversal": title_reversal,
     }
+    if "italia" in data["estimates"]["all"]:
+        drawings["five_source_arousal"] = five_source_arousal
+    if "italian_topics" in data:
+        drawings["italy_topics"] = italy_topics
     hansard_path = results_path.with_name("hansard_estimates.csv")
     if hansard_path.is_file():
         drawings["hansard_context"] = lambda _: hansard_context(hansard_path)

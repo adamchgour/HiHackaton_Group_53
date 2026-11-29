@@ -15,8 +15,10 @@ from openpyxl import load_workbook
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = ("assemblee", "senat", "uk_commons", "us_congress")
-PAIRS = {"fr": ("assemblee", "senat"), "en": ("us_congress", "uk_commons")}
+LANGUAGES = {"assemblee": "fr", "senat": "fr", "uk_commons": "en", "us_congress": "en", "italia": "it"}
+SOURCES = tuple(LANGUAGES)
+PAIRS = {"fr": ("assemblee", "senat"), "en": ("us_congress", "uk_commons"), "it": ("italia", "us_congress")}
+ITALIAN_TOPICS = {"immigration": "04", "finance": "02"}
 METRICS = {
     "valence": "nrc_V_mean",
     "arousal": "nrc_A_mean",
@@ -60,15 +62,15 @@ def validation_date(day):
 
 
 def topic_dictionaries(path):
-    lookup = {"fr": defaultdict(dict), "en": defaultdict(dict)}
+    lookup = {language: defaultdict(dict) for language in ("fr", "en", "it")}
     workbook = load_workbook(path, read_only=True, data_only=True)
     try:
         for sheet in workbook.worksheets:
             label = sheet.title
-            for _, french, english, _, _, ambiguous, *_ in sheet.iter_rows(min_row=3, values_only=True):
+            for _, french, english, italian, _, ambiguous, *_ in sheet.iter_rows(min_row=3, values_only=True):
                 if str(ambiguous).strip().casefold() == "oui":
                     continue
-                for language, term in (("fr", french), ("en", english)):
+                for language, term in (("fr", french), ("en", english), ("it", italian)):
                     if not term:
                         continue
                     for form in re.split(r"\s+/\s+", term):
@@ -103,9 +105,9 @@ def load_v2(path):
     }
 
 
-def load_native_french(path):
-    """Use NRC v1's French translations as an explicitly different sensitivity check."""
-    member = "NRC-VAD-Lexicon/OneFilePerLanguage/French-NRC-VAD-Lexicon.txt"
+def load_native_lexicon(path, language):
+    """Use NRC v1's translated entries to score original-language wording."""
+    member = f"NRC-VAD-Lexicon/OneFilePerLanguage/{language}-NRC-VAD-Lexicon.txt"
     with ZipFile(path) as archive:
         lines = archive.read(member).decode("utf-8-sig").splitlines()
     chosen = defaultdict(list)
@@ -116,7 +118,7 @@ def load_native_french(path):
             if WORDS.fullmatch(word):
                 chosen[word].append(float(cells[2]))
     if len(chosen) < 1000 or not all(0 <= value <= 1 for items in chosen.values() for value in items):
-        raise ValueError("Unexpected NRC French lexicon layout or units")
+        raise ValueError(f"Unexpected NRC {language} lexicon layout or units")
     return {word: float(np.mean(values)) for word, values in chosen.items()}
 
 
@@ -156,22 +158,24 @@ def prepare(raw, lookups, vocab, active, native):
 
     text = raw.loc[keep, "clean_text"].fillna("").map(normal)
     frame["text_key"] = pd.util.hash_pandas_object(text, index=False).to_numpy()
-    is_french = frame["source"].isin(PAIRS["fr"])
+    languages = frame["source"].map(LANGUAGES)
+    is_english = languages.eq("en")
+    frame.loc[languages.eq("it"), ["applause", "address"]] = np.nan
     frame["topic"] = [
-        topic_label(line, lookups["fr" if french else "en"])
-        for line, french in zip(text, is_french)
+        topic_label(line, lookups[language]) for line, language in zip(text, languages)
     ]
     for name in EXTRA_METRICS:
         frame[name] = np.nan
-    reconstructed = [english_score(line, vocab, active) for line in text.loc[~is_french]]
+    reconstructed = [english_score(line, vocab, active) for line in text.loc[is_english]]
     if reconstructed:
-        frame.loc[~is_french, list(EXTRA_METRICS[:4])] = np.asarray(reconstructed)
-    if native:
+        frame.loc[is_english, list(EXTRA_METRICS[:4])] = np.asarray(reconstructed)
+    for language, lexicon in native.items():
+        selected = languages.eq(language)
         scores = []
-        for line in text.loc[is_french]:
-            found = [native[word] for word in WORDS.findall(line) if word in native]
+        for line in text.loc[selected]:
+            found = [lexicon[word] for word in WORDS.findall(line) if word in lexicon]
             scores.append(float(np.mean(found)) if len(found) >= MIN_HITS else np.nan)
-        frame.loc[is_french, "native_v1_a"] = scores
+        frame.loc[selected, "native_v1_a"] = scores
     return frame
 
 
@@ -182,16 +186,27 @@ def scan(data):
     active = {term for term, (valence, arousal) in vocab.items() if valence > .6 and arousal > .6}
     assert {"speaker", "president"} <= active
     v1_path = external / "NRC-VAD-Lexicon.zip"
-    native = load_native_french(v1_path) if v1_path.exists() else None
+    native = {
+        key: load_native_lexicon(v1_path, language)
+        for key, language in (("fr", "French"), ("it", "Italian"))
+    } if v1_path.exists() else {}
     wanted = ["id", "date", "source", "clean_text", "log_n_words", "nrc_hit_count_log",
               "nrc_word_coverage", *METRICS.values()]
     audit, pieces = {}, []
-    for split in ("train", "test"):
+    files = {"train": "x_train_final.csv", "test": "x_test_final.csv", "italy": "x_Italia.csv"}
+    for split, name in files.items():
         counts = Counter()
         bad_dates = Counter()
         dates_by_source = defaultdict(set)
         totals = defaultdict(Counter)
-        for raw in pd.read_csv(data / f"x_{split}_final.csv", usecols=wanted, chunksize=25_000):
+        cols = [column for column in wanted if column not in ("source", "id")] if split == "italy" else wanted
+        for raw in pd.read_csv(data / name, usecols=cols, chunksize=25_000):
+            if split == "italy":
+                raw = raw.assign(source="italia", id=-1 - raw.index)
+                totals["italia"]["italian_applause_word"] += int(
+                    raw["clean_text"].str.contains(r"\bapplausi\b", case=False, na=False).sum()
+                )
+                totals["italia"]["supplied_applause_flag"] += int(raw["native_applause_cue"].eq(1).sum())
             parsed = pd.to_datetime(raw["date"], format="%Y-%m-%d", errors="coerce")
             counts.update(raw["source"])
             bad_dates.update(raw.loc[parsed.isna(), "source"])
@@ -208,9 +223,11 @@ def scan(data):
                 "first_date": min(dates_by_source[source]),
                 "last_date": max(dates_by_source[source]),
                 "sitting_dates": len(dates_by_source[source]),
-                **{name: value / counts[source] for name, value in totals[source].items()},
+                **({"applause_mentions": totals[source]["italian_applause_word"]} if split == "italy" else {}),
+                **{name: value / counts[source] for name, value in totals[source].items()
+                   if name != "italian_applause_word"},
             }
-            for source in SOURCES
+            for source in SOURCES if counts[source]
         }
         print(f"Scanned {split}: {sum(counts.values()):,} excerpts", flush=True)
     frame = pd.concat(pieces, ignore_index=True)
@@ -220,9 +237,9 @@ def scan(data):
     return frame, audit
 
 
-def select_common_support(frame):
-    count = frame.groupby(STRATA + ["source", "phase"]).size().unstack(["source", "phase"]).fillna(0)
-    columns = pd.MultiIndex.from_product([SOURCES, ("discovery", "validation")])
+def select_common_support(frame, sources=SOURCES, strata=STRATA):
+    count = frame.groupby(strata + ["source", "phase"]).size().unstack(["source", "phase"]).fillna(0)
+    columns = pd.MultiIndex.from_product([sources, ("discovery", "validation")])
     count = count.reindex(columns=columns, fill_value=0)
     keep = ((count.xs("discovery", axis=1, level=1) >= MIN_DISCOVERY).all(axis=1) &
             (count.xs("validation", axis=1, level=1) >= MIN_VALIDATION).all(axis=1))
@@ -230,7 +247,7 @@ def select_common_support(frame):
     if discovery.empty:
         raise ValueError("No common-support cell meets the sample thresholds")
     weights = discovery.div(discovery.sum()).mean(axis=1)
-    mask = pd.MultiIndex.from_frame(frame[STRATA]).isin(weights.index)
+    mask = pd.MultiIndex.from_frame(frame[strata]).isin(weights.index)
     return frame.loc[mask].copy(), weights
 
 
@@ -239,21 +256,21 @@ def point_interval(value, draws):
     return {"value": float(value), "low": float(low), "high": float(high)}
 
 
-def standardized(frame, weights, draws):
-    metrics = [name for name in (*METRICS, *EXTRA_METRICS) if frame[name].notna().any()]
-    idx = ["month", "source", *STRATA]
-    grouped = frame.groupby(idx, sort=True)[metrics].agg(["sum", "count"]).unstack(["source", *STRATA])
+def standardized(frame, weights, draws, sources=SOURCES, pairs=PAIRS, strata=STRATA, outcomes=None):
+    metrics = [name for name in (outcomes or (*METRICS, *EXTRA_METRICS)) if frame[name].notna().any()]
+    idx = ["month", "source", *strata]
+    grouped = frame.groupby(idx, sort=True)[metrics].agg(["sum", "count"]).unstack(["source", *strata])
     columns = pd.MultiIndex.from_tuples([
         (metric, stat, source, *cell)
         for stat in ("sum", "count")
-        for source in SOURCES
+        for source in sources
         for metric in metrics
         for cell in weights.index
     ])
     values = grouped.reindex(columns=columns).fillna(0).to_numpy()
     matrices = np.random.default_rng(SEED).exponential(size=(draws, len(values))) @ values
     samples = np.vstack([values.sum(axis=0), matrices]).reshape(
-        draws + 1, 2, len(SOURCES), len(metrics), len(weights)
+        draws + 1, 2, len(sources), len(metrics), len(weights)
     )
     with np.errstate(divide="ignore", invalid="ignore"):
         by_cell = samples[:, 0] / samples[:, 1]
@@ -262,14 +279,14 @@ def standardized(frame, weights, draws):
     with np.errstate(divide="ignore", invalid="ignore"):
         scores = (np.nan_to_num(by_cell, nan=0.) * weighted).sum(axis=3) / weighted.sum(axis=3)
     estimates = {}
-    for order, source in enumerate(SOURCES):
+    for order, source in enumerate(sources):
         estimates[source] = {
             metric: point_interval(scores[0, order, i], scores[1:, order, i])
             for i, metric in enumerate(metrics) if np.isfinite(scores[0, order, i])
         }
     contrasts = {}
-    for pair, (first, second) in PAIRS.items():
-        delta = scores[:, SOURCES.index(first), :] - scores[:, SOURCES.index(second), :]
+    for pair, (first, second) in pairs.items():
+        delta = scores[:, sources.index(first), :] - scores[:, sources.index(second), :]
         contrasts[pair] = {
             metric: point_interval(delta[0, i], delta[1:, i])
             for i, metric in enumerate(metrics) if np.isfinite(delta[0, i])
@@ -330,7 +347,8 @@ def topic_decomposition(frame):
                         broad_length=frame["length"] // 2)
     base = ["period", "broad_length", "coverage"]
     out = {}
-    for pair, (a, b) in PAIRS.items():
+    for pair in ("fr", "en"):
+        a, b = PAIRS[pair]
         group = rows.loc[rows.source.isin([a, b])].groupby(base + ["topic", "source"])
         n = group.size().unstack("source").reindex(columns=[a, b]).dropna()
         n = n.loc[(n >= 20).all(axis=1)]
@@ -349,6 +367,32 @@ def topic_decomposition(frame):
     return out
 
 
+def italian_topic_contrast(frame, draws):
+    """Compare two themes inside Italy using original-language dictionary matches."""
+    italy = frame.loc[frame.source.eq("italia")].copy()
+    topic_groups = {prefix: key for key, prefix in ITALIAN_TOPICS.items()}
+    italy["source"] = italy["topic"].str[:2].map(topic_groups)
+    italy = italy.dropna(subset=["source"])
+    italy["period"] = (italy["year"] - START_YEAR) // 4
+    italy["broad_length"] = italy["length"] // 2
+    strata = ["period", "broad_length", "coverage"]
+    sources = tuple(ITALIAN_TOPICS)
+    rows, weights = select_common_support(italy, sources, strata)
+    result = {}
+    for phase in ("discovery", "validation", "all"):
+        subset = rows if phase == "all" else rows.loc[rows.phase.eq(phase)]
+        estimates, contrasts = standardized(
+            subset, weights, draws, sources, {"immigration_minus_finance": sources}, strata,
+            ("valence", "arousal", "tail", "positive", "negative", "native_v1_a"),
+        )
+        result[phase] = {
+            "n": {key: int(value) for key, value in subset.groupby("source").size().items()},
+            "estimates": estimates,
+            "contrast": contrasts["immigration_minus_finance"],
+        }
+    return {"cells": len(weights), "phases": result}
+
+
 def run(data, output, draws):
     eligible, audit = scan(data)
     frame, weights = select_common_support(eligible)
@@ -360,7 +404,7 @@ def run(data, output, draws):
         n[phase] = {key: int(value) for key, value in subset.groupby("source").size().items()}
         dates[phase] = int(subset.date.nunique())
     result = {
-        "version": 1,
+        "version": 2,
         "design": {
             "start_year": START_YEAR, "end_year": END_YEAR,
             "min_words": MIN_WORDS, "min_hits": MIN_HITS, "common_cells": len(weights),
@@ -371,6 +415,7 @@ def run(data, output, draws):
         },
         "audit": audit,
         "eligible": {key: int(value) for key, value in eligible.groupby("source").size().items()},
+        "eligible_means": eligible.groupby("source")[["valence", "arousal", "tail"]].mean().to_dict("index"),
         "n": n,
         "dates": dates,
         "estimates": estimates,
@@ -378,6 +423,7 @@ def run(data, output, draws):
         "sensitivity": point_sensitivity(frame, weights),
         "questions": question_context(frame),
         "topics": topic_decomposition(frame),
+        "italian_topics": italian_topic_contrast(frame, draws),
         "unmatched_topics": {key: float(value) for key, value in
                              frame.assign(unmatched=frame.topic == "Unmatched").groupby("source").unmatched.mean().items()},
         "native_v1_coverage": {key: float(value) for key, value in

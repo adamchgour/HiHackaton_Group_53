@@ -3,204 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hi!ckathon Team 53 examines how emotional tone, debate context, and parliamentary procedure vary across four transcript sources.">
-  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="Team 53 compares emotional wording across five parliamentary transcript sources, including Italy.">
+  <meta name="theme-color" content="#fbfaf7">
   <title>The language of parliament | Hi!ckathon Team 53</title>
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="styles.css">
   <script defer src="assets/data.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body>
-  <a class="skip" href="#stage">Skip to presentation</a>
+  <a class="skip" href="#overview">Skip to the study</a>
   <header class="top">
     <div class="shell masthead">
-      <a href="#overview" class="identity">
-        <span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>The language of parliament</span>
-      </a>
-      <nav class="chapters" aria-label="Presentation sections">
-        <a href="#overview" aria-current="page">Overview</a>
-        <a href="#us-uk">US &amp; UK</a>
-        <a href="#france">France</a>
-        <a href="#context">Context</a>
-        <a href="#method">Method</a>
+      <a class="identity" href="#overview"><img src="favicon.ico" alt="" width="30" height="30">The language of parliament</a>
+      <nav aria-label="Study sections">
+        <a href="#comparison">Compare</a>
+        <a href="#language">Word choice</a>
+        <a href="#context">Debate topics</a>
       </nav>
       <a class="paper-link" href="assets/white-paper.pdf">White paper</a>
     </div>
   </header>
-
-  <main class="shell" id="stage" tabindex="-1">
-    <section class="slide hero" id="overview" aria-labelledby="opening-title">
+  <main id="overview">
+    <section class="hero shell" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <p class="eyebrow">Hi!ckathon 2026 <span></span> Team 53</p>
-        <h1 id="opening-title">How emotional<br>is parliament?</h1>
-        <p class="lead">What four transcript sources reveal about emotional language, and how formal address changes what an emotion lexicon sees.</p>
-        <a href="#us-uk" class="primary">Explore the evidence</a>
+        <p class="eyebrow">Hi!ckathon 2026 · Team 53</p>
+        <h1 id="hero-heading">How emotional is parliament?</h1>
+        <p class="lead">We compared the words used in five parliamentary transcript sources across Italy, France, the UK, and the US.</p>
+        <a href="#comparison" class="primary">See the comparison</a>
       </div>
-      <figure class="hero-chart" aria-labelledby="hero-chart-title">
-        <figcaption>
-          <p class="eyebrow">US Congress − UK Commons</p>
-          <h2 id="hero-chart-title">Formal address flips the gap</h2>
-          <p>Positive, high-arousal word share on validation dates</p>
-        </figcaption>
-        <div class="gap-plot">
-          <div class="gap-row">
-            <div class="bar-label"><span>NRC reconstruction</span><strong data-bind="validation.en.score_v2" data-format="pp">…</strong></div>
-            <div class="track"><i class="bar" data-bar="validation.en.score_v2"></i></div>
-          </div>
-          <div class="gap-row">
-            <div class="bar-label"><span>After masking address titles</span><strong data-bind="validation.en.score_mask" data-format="pp">…</strong></div>
-            <div class="track"><i class="bar" data-bar="validation.en.score_mask"></i></div>
-          </div>
-          <div class="bar-axis" aria-hidden="true"><span>−1 pp</span><span>0</span><span>+1 pp</span><span>+2 pp</span><span>+3 pp</span></div>
-        </div>
-        <p class="hero-caption">Examples include the titles in “Mr Speaker” and “Madam President”.</p>
-      </figure>
+      <aside class="hero-finding" aria-label="Key finding">
+        <p class="eyebrow">Italy in the comparison</p>
+        <strong class="stat" data-value="estimates.all.italia.arousal.value" data-digits="3"></strong>
+        <p class="finding-text">The highest average activation score</p>
+        <p class="finding-detail">Italy ranks third when we look at the most activating words in each excerpt.</p>
+      </aside>
       <dl class="scope">
-        <div><dt data-meta="scanned">…</dt><dd>excerpts scanned</dd></div>
-        <div><dt>4</dt><dd>parliamentary sources</dd></div>
-        <div><dt>2008–2018</dt><dd>common-period analysis</dd></div>
-        <div><dt data-meta="matched">…</dt><dd>comparable excerpts</dd></div>
+        <div><dt>5 sources</dt><dd>Including Italy’s Chamber of Deputies</dd></div>
+        <div><dt data-count="matched"></dt><dd>Comparable excerpts</dd></div>
+        <div><dt>2008–2018</dt><dd>Years shared by all five sources</dd></div>
       </dl>
     </section>
 
-    <section class="slide" id="us-uk" aria-labelledby="english-title">
-      <div class="section-heading">
-        <p class="eyebrow">English-language comparison</p>
-        <h1 id="english-title">Two titles change the result.</h1>
-        <p class="lead">The positive arousal gap reverses after masking formal addresses in the same US and UK excerpts.</p>
-      </div>
-      <div class="story-split">
-        <figure class="plot">
-          <img src="assets/title_mask.png" alt="US Congress minus UK Commons positive high-arousal word share before and after title masking, on discovery and validation dates.">
-          <figcaption>Dots give standardized differences. Whiskers show 95% calendar-month multiplier intervals.</figcaption>
+    <section class="shell section" id="comparison" aria-labelledby="comparison-heading">
+      <header class="section-heading">
+        <h2 id="comparison-heading">Italy leads on average. The US leads at the high end.</h2>
+        <p>Activation is how energizing a word is rated. We look at the average across all matched words and at the more activating words within each excerpt.</p>
+      </header>
+      <div class="comparison-grid">
+        <figure class="card chart-card">
+          <figcaption>Average activation</figcaption>
+          <p class="chart-description">Average word score within each excerpt.</p>
+          <div id="arousal-chart"></div>
         </figure>
-        <aside class="takeaway">
-          <p class="eyebrow">On validation dates</p>
-          <p class="take-stat" data-bind="validation.en.score_mask" data-format="pp">…</p>
-          <h2>US–UK gap after masking</h2>
-          <p>“Speaker” and “president” both pass the lexicon’s positive and high-arousal thresholds. The mask removes these titles only in identified forms of address.</p>
-          <p class="small">Positive, high-arousal share uses NRC-matched words as its denominator.</p>
-        </aside>
+        <figure class="card chart-card">
+          <figcaption>Activation at the high end</figcaption>
+          <p class="chart-description">The 90th-percentile word score within each excerpt, then averaged.</p>
+          <div id="tail-chart"></div>
+        </figure>
+      </div>
+      <p class="note">The two charts use different ranges on the same 0–1 scale. Lines show 95% uncertainty intervals. Each comparison uses the same mix of years, excerpt lengths, and dictionary coverage.</p>
+    </section>
+
+    <section class="shell section" id="language" aria-labelledby="language-heading">
+      <div class="story">
+        <header class="section-heading">
+          <h2 id="language-heading">Formal titles can flip the result.</h2>
+          <p>The emotion dictionary gives high scores to <em>speaker</em> and <em>president</em>. When we removed those titles in phrases like “Mr. Speaker” and “Madam President,” the US–UK gap in positive, high-activation words reversed.</p>
+          <p class="note">We scored the same excerpts twice and changed only the treatment of formal titles.</p>
+        </header>
+        <figure class="card chart-card">
+          <figcaption>US advantage in positive, high-activation words</figcaption>
+          <p class="chart-description">US Congress minus UK Commons · validation dates</p>
+          <div id="titles-chart"></div>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="france" aria-labelledby="france-title">
-      <div class="section-heading">
-        <p class="eyebrow">French-language comparison</p>
-        <h1 id="france-title">The difference is in the upper tail.</h1>
-        <p class="lead">Comparable excerpts from the Assemblée nationale have higher lexical arousal than those from the Sénat. Their average valence is closer.</p>
-      </div>
-      <div class="story-split">
-        <figure class="plot">
-          <img src="assets/french_tail.png" alt="Assemblée nationale minus Sénat differences in valence, mean lexical arousal and upper-tail lexical arousal, by date partition.">
-          <figcaption>Upper-tail arousal averages the 90th-percentile word arousal within each excerpt.</figcaption>
+    <section class="shell section" id="context" aria-labelledby="context-heading">
+      <div class="story">
+        <header class="section-heading">
+          <h2 id="context-heading">What’s being debated matters in Italy.</h2>
+          <p>In comparable Italian excerpts, immigration and asylum discussions had about twice the share of negative, high-activation words as public-finance discussions.</p>
+          <p class="note">We assigned these two topics using the Italian terms in the supplied topic dictionary.</p>
+        </header>
+        <figure class="card chart-card">
+          <figcaption>Negative, high-activation words in Italy</figcaption>
+          <p class="chart-description">Average share of dictionary-matched words</p>
+          <div id="topics-chart"></div>
         </figure>
-        <aside class="takeaway">
-          <p class="eyebrow">On validation dates</p>
-          <p class="take-stat" data-bind="validation.fr.tail" data-format="score">…</p>
-          <h2>Upper-tail arousal gap</h2>
-          <p>The comparison aligns years, word counts, and NRC coverage. The two chambers share an original language, and their supplied NRC scores use English renderings.</p>
-          <p class="small" id="native-check"></p>
-        </aside>
       </div>
+      <aside class="context-callout">
+        <h3>A separate check in the UK</h3>
+        <p>Official Hansard records let us compare two debate formats within the Commons. On 36 sitting days, Prime Minister’s Questions had <strong data-value="hansard.negative" data-digits="2" data-scale="100"></strong> percentage points more negative, high-activation words than departmental questions after adjustment.</p>
+        <p class="note"><a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Contains Parliamentary information licensed under the Open Parliament Licence v3.0.</a></p>
+      </aside>
     </section>
 
-    <section class="slide" id="context" aria-labelledby="context-title">
-      <div class="section-heading">
-        <p class="eyebrow">Debate context</p>
-        <h1 id="context-title">Format and topic leave different traces.</h1>
-        <p class="lead">Question marks track transcript form. Topic tags and official debate headings add context at different levels.</p>
-      </div>
-      <div class="subnav" role="tablist" aria-label="Context evidence">
-        <button role="tab" id="tab-question" aria-controls="panel-question" aria-selected="true">Question marks</button>
-        <button role="tab" id="tab-topic" aria-controls="panel-topic" aria-selected="false" tabindex="-1">Topic mix</button>
-        <button role="tab" id="tab-hansard" aria-controls="panel-hansard" aria-selected="false" tabindex="-1">Hansard</button>
-      </div>
-      <div class="story-split" role="tabpanel" id="panel-question" aria-labelledby="tab-question" tabindex="0">
-        <figure class="plot">
-          <img src="assets/question_context.png" alt="Standardized percentage of excerpts with a question mark by each of the four parliamentary sources.">
-          <figcaption>Rates use the same reference mix of years, length, and lexicon coverage.</figcaption>
-        </figure>
-        <aside class="takeaway">
-          <p class="eyebrow">UK Commons</p>
-          <p class="take-stat" data-source="all.uk_commons.question" data-format="pct">…</p>
-          <h2>of matched excerpts contain a question mark</h2>
-          <p>Putting an official debate-format label on a speech requires identifying its section in the source transcript.</p>
-        </aside>
-      </div>
-      <div class="story-split" role="tabpanel" id="panel-topic" aria-labelledby="tab-topic" tabindex="0" hidden>
-        <figure class="plot">
-          <img src="assets/topic_decomposition.png" alt="Decomposition of US minus UK positive high-arousal word share into differences in topic mix and within broad topic labels.">
-          <figcaption>Symmetric decomposition after aligning period, length, and coverage. Unmatched and mixed excerpts are retained as categories.</figcaption>
-        </figure>
-        <aside class="takeaway">
-          <p class="eyebrow">Topic dictionary</p>
-          <h2>Most of the gap is within the supplied topic buckets.</h2>
-          <p id="topic-coverage"></p>
-          <p class="small">Broad topic buckets, especially “unmatched”, leave room for differences in debate format and vocabulary.</p>
-        </aside>
-      </div>
-      <div role="tabpanel" id="panel-hansard" aria-labelledby="tab-hansard" tabindex="0" hidden>
-        <div class="story-split">
-          <figure class="plot">
-            <img src="assets/hansard_context.png" alt="PMQs minus departmental questions for upper-tail arousal and negative high-arousal words, before and after adjustment.">
-            <figcaption>Confidence intervals resample all 36 sittings. Adjusted estimates include sitting-date fixed effects, word count, and NRC coverage.</figcaption>
-          </figure>
-          <aside class="takeaway" id="hansard-result"></aside>
-        </div>
-        <p class="small method-note"><a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Contains Parliamentary information licensed under the Open Parliament Licence v3.0.</a> · <a href="https://hansard-api.parliament.uk/swagger/ui/index">Official Hansard API</a></p>
-      </div>
-    </section>
-
-    <section class="slide" id="method" aria-labelledby="method-title">
-      <div class="section-heading">
-        <p class="eyebrow">Research design</p>
-        <h1 id="method-title">Compare like with like.</h1>
-        <p class="lead">A reproducible audit of lexical emotionality across parliamentary transcripts.</p>
-      </div>
-      <div class="method-grid">
-        <article>
-          <h2>Common support</h2>
-          <p>We align calendar year, native word count, and NRC coverage. Every cell must have enough excerpts from each source on both date partitions.</p>
-        </article>
-        <article>
-          <h2>Validation by sitting date</h2>
-          <p>All excerpts on a calendar date stay together. Discovery data define the reference mix. Validation dates check robustness after the pilot.</p>
-        </article>
-        <article>
-          <h2>Measurement sensitivity</h2>
-          <p>We compare supplied and reconstructed scores, mask formal addresses, and check the estimates after deduplication, equal sitting weights, and direct French scoring.</p>
-        </article>
-      </div>
-      <details class="results-table">
-        <summary>Open the standardized source estimates</summary>
-        <div class="table-scroll">
-          <table id="source-table">
-            <caption>Pooled estimates with the discovery reference weights</caption>
-            <thead><tr><th scope="col">Source</th><th scope="col">Mean valence</th><th scope="col">Mean arousal</th><th scope="col">Upper-tail arousal</th><th scope="col">Positive high arousal</th><th scope="col">Question mark</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
+    <section class="shell section methods" id="method" aria-labelledby="method-heading">
+      <header class="section-heading">
+        <h2 id="method-heading">How we compared the transcripts</h2>
+        <p>We used the same years, matched excerpts by length and dictionary coverage, and checked the findings on a separate set of sitting dates. The scores describe the wording in transcripts.</p>
+      </header>
+      <details>
+        <summary>Data, comparisons, and limitations</summary>
+        <p>We scanned <span data-count="all"></span> rows, including <span data-count="italy"></span> from Italy. The main comparison includes <span data-count="italyMatched"></span> Italian excerpts. We matched three sample excerpts to official Camera dei deputati transcripts.</p>
+        <p>For the five-source comparison, the supplied dictionary scores use English renderings of the texts. Transcription and translation can shift the numbers, so we interpret them as measures of wording in these datasets.</p>
+        <p>The Italian word <em>applausi</em> appears in <span data-count="applause"></span> excerpts, while the supplied applause flag stays at zero in Italy. We treated that flag as unavailable for Italy.</p>
+        <p>The broad topic tags leave many excerpts unmatched. The Italian topic comparison uses excerpts identified with either immigration and asylum or public finance and aligns them by period, length, and dictionary coverage.</p>
+        <p><a href="https://documenti.camera.it/leg17/resoconti/assemblea/html/sed0375/stenografico.htm">Camera dei deputati transcript, 11 February 2015</a> · <a href="https://hansard-api.parliament.uk/swagger/ui/index">Hansard API</a> · <a href="https://saifmohammad.com/WebPages/nrc-vad.html">NRC VAD lexicon</a></p>
       </details>
       <div class="downloads">
-        <a href="assets/white-paper.pdf" class="primary">Read the white paper</a>
-        <a href="assets/contrasts.csv" download>Contrast estimates (CSV)</a>
-        <a href="assets/estimates.csv" download>Source estimates (CSV)</a>
-        <a href="assets/hansard_estimates.csv" download>Hansard estimates (CSV)</a>
+        <a class="primary" href="assets/white-paper.pdf">Read the white paper</a>
+        <a href="assets/estimates.csv" download>Source estimates CSV</a>
+        <a href="assets/contrasts.csv" download>Comparisons CSV</a>
+        <a href="assets/italian_topics.csv" download>Italian topics CSV</a>
       </div>
-      <p class="small method-note">The measures describe words and transcript patterns. Speaker emotions require independent human or audiovisual evidence.</p>
     </section>
   </main>
-
-  <footer class="shell footer" aria-label="Presentation controls">
-    <div class="foot-left">
-      <span id="position" aria-live="polite">Overview</span>
-      <span class="progress" aria-hidden="true"><i></i></span>
-    </div>
-    <div class="controls"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
-    <span class="keyboard"><kbd>←</kbd><kbd>→</kbd> to navigate</span>
+  <footer class="shell footer">
+    <p>Hi!ckathon 2026 · Team 53</p>
+    <a href="#overview">Back to top</a>
   </footer>
-  <noscript><p class="shell">Enable JavaScript for interactive presentation controls. The figures and white paper remain available above.</p></noscript>
+  <noscript><p class="shell">The PDF contains the full set of figures and estimates.</p></noscript>
 </body>
 </html>
